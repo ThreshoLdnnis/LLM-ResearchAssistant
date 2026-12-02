@@ -28,6 +28,10 @@ class AnnualSummaryTests(unittest.TestCase):
         self.assertFalse(any(r["metric"] == "operating_cash_flow" for r in summary_rows(cells, 2024, 9, "人民币元", None)))
 
     def test_conflicting_report_currency_overrides_functional_currency(self):
+        audit = (68, "后附的财务报表在所有重大方面按照企业会计准则的规定编制")
+        heading = "四、记账本位币\n"
+        self.assertEqual(currency_evidence([audit, (95, heading + "公司以人民币为记账本位币。")])[1], [68, 95])
+        self.assertIsNone(currency_evidence([audit, (95, heading + "子公司以人民币为记账本位币。")]))
         self.assertIsNone(currency_evidence([(4, "本公司采用人民币作为记账本位币。")]))
         self.assertIsNone(currency_evidence([(4, "以人民币作为记账本位币和报告货币。"),
                                              (9, "本财务报表以美元列报。")]))

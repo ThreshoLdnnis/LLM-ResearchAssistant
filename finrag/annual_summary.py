@@ -34,7 +34,8 @@ def currency_evidence(layouts):
             return None
         if re.search(r"以人民币作为记账本位币和报告货币|货币单位以人民币列示|编制财务报表采用的币种为人民币", text):
             basis = (page, "年报列明报告币种")
-        if re.search(r"本公司(?:采用|以)人民币(?:作为|为)记账本位币|本公司的记账本位币为人民币", text):
+        issuer_section = re.search(r"记账本位币公司(?:采用|以)人民币(?:作为|为)记账本位币[。；]", text)
+        if issuer_section or re.search(r"本公司(?:采用|以)人民币(?:作为|为)记账本位币|本公司的记账本位币为人民币", text):
             functional = (page, "人民币记账本位币")
             if basis is None:
                 basis = functional
