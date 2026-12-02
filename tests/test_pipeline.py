@@ -53,6 +53,25 @@ class PipelineTests(unittest.TestCase):
         repeated = header.replace("2023年度", "2024年度") + "其中：营业收入  40  910.00  710.00"
         self.assertEqual(financial(META, 9, repeated), [])
 
+    def test_chinese_note_number_and_clipped_loss_annotation(self):
+        layout = ("合并利润表\n单位：人民币元\n项目  附注  2024年度  2023年度\n"
+                  "其中：营业收入  五、51  2,102  2,501\n"
+                  "1、归属于母公司股东的净利润（净亏损以“-”号填  1,300  1,207")
+        rows = financial(META, 9, layout)
+        self.assertEqual([(r["metric"], r["value"]) for r in rows],
+                         [("revenue",2102),("revenue",2501),("parent_profit",1300),("parent_profit",1207)])
+
+    def test_bank_group_headers_follow_scope_order_and_keep_row_evidence(self):
+        layout = ("合并及银行利润表（续）\n单位：人民币百万元\n本银行  本集团\n附注七\n"
+                  "2024年  2023年  2024年  2023年\n一、营业收入  90  80  110  100\n"
+                  "1. 归属于母公司股东的净利\n12  11  21  23\n润")
+        rows = financial(META, 5, layout)
+        self.assertEqual([(r["period"], r["value"]) for r in rows if r["scope"] == "集团"],
+                         [("2024",110), ("2023",100), ("2024",21), ("2023",23)])
+        self.assertIn("12  11  21  23\n润", rows[-1]["quote"])
+        for unsafe in (layout.replace("本银行  本集团", "本集团"), layout.replace("2024年  2023年", "2024年  2024年")):
+            self.assertEqual(financial(META, 5, unsafe), [])
+
     def test_parallel_annual_statement(self):
         layout = ("2024年度合并及公司利润表\n金额单位为人民币千元\n"
                   "项目  附注  2024 年度  2023年度  2024年度  2023年度\n"

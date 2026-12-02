@@ -46,15 +46,16 @@ def period_columns(line):
     return columns if len(periods)>=2 and len(set(periods))==len(periods) else []
 
 
-ANNUAL_STATEMENT = re.compile(r"(?:\d{4}年度?)?合并及(?:母)?公司(?:利润表|现金流量表)(?:[（(]续[）)])?$")
+ANNUAL_STATEMENT = re.compile(r"(?:\d{4}年度?)?合并及(?:母?公司|银行)(?:利润表|现金流量表)(?:[（(]续[）)])?$")
 ANNUAL_YEAR = re.compile(r"((?:19|20)\d{2})年(?:度)?")
 STATEMENT_SCOPES = {"合并": "集团", "公司": "母公司", "母公司": "母公司"}
 SINGLE_STATEMENT = re.compile(r"(?:(?:19|20)\d{2}年度?)?(合并|母公司|公司)(利润表|现金流量表)(?:[（(]续[）)])?")
 INCOME_YEARS = re.compile(r"项目(附注)?((?:19|20)\d{2})年度?((?:19|20)\d{2})年度?")
 REVENUE_LINE = re.compile(r"^(?:[一二三四五六七八九十]+、\s*)?(?:其中[：:]\s*)?营业收入\s+(.+)$")
-PARENT_LINE = re.compile(r"^(?:\d+[.、])?归属于母公司股东的净利润(?:[（(]净?亏损以[^）)]*[）)])?(?:\s+(.+))?$")
+PARENT_LINE = re.compile(r"^(?:\d+[.、]\s*)?归属于母公司股东的净利润"
+                         r"(?:[（(]净?亏损以(?:[^）)]*[）)]|[“\"]?[－−-][”\"]?号填))?(?:\s+(.+))?$")
 CASH_LINE = re.compile(r"^经营活动产生的现金流量净额\s+(.+)$")
-NOTE_REFERENCE = re.compile(r"[一二三四五六七八九十\d]+(?:[（(][一二三四五六七八九十\da-zA-Z]+[）)])*")
+NOTE_REFERENCE = re.compile(r"[一二三四五六七八九十\d]+(?:、\d+)?(?:[（(][一二三四五六七八九十\da-zA-Z]+[）)])*")
 
 
 def statement_cells(text, has_note):
@@ -76,15 +77,31 @@ def parallel_statement(meta, page, lines):
     previous = ""
     for index, line in enumerate(raw):
         compact = re.sub(r"\s+", "", line)
+        if ANNUAL_STATEMENT.fullmatch(compact):
+            columns, units, currency, previous = [], None, None, ""
+            continue
         unit = MONEY.search(compact)
         if unit:
             units = unit[1]
             currency = "CNY" if "人民币" in compact else None
-        year_text = re.sub(r"^(?:项目)?(?:附注)?", "", compact)
+        year_text = re.sub(r"^(?:项目)?(?:附注[一二三四五六七八九十]*)?", "", compact)
         years = ANNUAL_YEAR.findall(year_text)
         if len(years) >= 2:
             columns = []
-            if index + 1 >= len(raw) or ANNUAL_YEAR.sub("", year_text):
+            if ANNUAL_YEAR.sub("", year_text):
+                continue
+            # A merged heading can put one scope above each adjacent pair of years.
+            scope_index = index - 1
+            if scope_index >= 0 and re.fullmatch(r"附注[一二三四五六七八九十]*", raw[scope_index]):
+                scope_index -= 1
+            if scope_index >= 0 and len(years) == 4 and years[:2] == years[2:] and years[0] != years[1]:
+                groups = raw[scope_index].split()
+                if len(groups) == 2 and set(groups) == {"本集团", "本银行"}:
+                    scopes = ["集团" if group == "本集团" else "母公司" for group in groups for _ in range(2)]
+                    columns = list(zip(years, scopes))
+                    header = "\n".join(raw[scope_index:index + 1])
+                    continue
+            if index + 1 >= len(raw):
                 continue
             scope_text = re.sub(r"^(?:项目\s*)?(?:附注\s*)?", "", raw[index + 1])
             scopes = [STATEMENT_SCOPES.get(word) for word in scope_text.split()]
@@ -97,15 +114,22 @@ def parallel_statement(meta, page, lines):
         if not columns or not units:
             continue
         parts = line.rsplit(None, len(columns))
+        quote = line
+        if len(parts) == len(columns) and 0 < index < len(raw) - 1:
+            # A wrapped label can straddle a line containing just the four amounts.
+            joined = re.sub(r"^\d+[.、]", "", previous) + "".join(raw[index + 1].split())
+            if joined in LABELS:
+                parts = [joined, *parts]
+                quote = "\n".join(raw[index - 1:index + 2])
         if len(parts) != len(columns) + 1:
             previous = compact
             continue
         row_title, *cells = parts
         label = re.sub(r"\s+[一二三四五六七八九十\d]+(?:[（(][\da-zA-Z]+[）)])+$", "", row_title)
-        label = re.sub(r"^(?:[一二三四五六七八九十]+、|其中[：:])", "", label.strip())
-        quote = line
-        if previous + label in LABELS:
-            label = previous + label
+        label = re.sub(r"^(?:[一二三四五六七八九十]+、|\d+[.、]|其中[：:])\s*", "", label.strip())
+        prefix = re.sub(r"^\d+[.、]", "", previous)
+        if prefix + label in LABELS:
+            label = prefix + label
             quote = raw[index - 1] + "\n" + line
         elif previous.endswith("的"):
             label = ""

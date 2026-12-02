@@ -20,7 +20,7 @@ def query_library(question, mode="bm25", generate=False, allowed=None, k=5, stra
     from .answer import ask
     from .series import annual_yoy
     started = perf_counter()
-    if "同比" in question:
+    if any(term in question for term in ("同比", "去年", "上年", "上一年")):
         calculation = annual_yoy(question, documents(database), allowed, database)
         if calculation is not None:
             return dict(status="insufficient" if "reason" in calculation else "calculated",
