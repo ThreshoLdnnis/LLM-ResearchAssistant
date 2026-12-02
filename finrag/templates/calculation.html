@@ -7,13 +7,18 @@
 {%- endmacro %}
 <article class="card">
   <h3>{{ c.company }} · {{ c.current.year }} 年 · {{ c.scope }} · {{ c.label }}</h3>
+  {% if c.reported_note %}<p><strong>原表同比栏写作“{{ c.reported_note }}”</strong>，未列示百分比。</p>{% else %}
   <p><strong>同比 {{ "%+.2f"|format(c.change) }}%</strong></p>
   <p>（{{ amount(c.current) }} − {{ amount(c.previous) }}）÷ {{ amount(c.previous) }} × 100%</p>
+  {% endif %}
   <p class="meta">{{ c.title }} · {{ c.scope }}口径</p>
   {% for row in [c.current, c.previous] %}
-  <div>{{ row.year }} 年 · {{ amount(row) }} {{ '人民币' if row.currency == 'CNY' else row.currency }}{{ row.unit }}
+  <div>{{ row.year }} 年{% if row.comparison_basis %}（{{row.comparison_basis}}）{% endif %} · {{ amount(row) }} {{ '人民币' if row.currency == 'CNY' else row.currency }}{{ row.unit }}
     {% for page in row.pages %}<a href="/pdf/{{ c.doc }}#page={{ page }}" target="_blank">PDF 第 {{ page }} 页</a>{% endfor %}
   </div>
   {% endfor %}
+  {% if c.current.currency_pages %}{% for page in c.current.currency_pages if page not in c.current.pages %}
+    <small><a href="/pdf/{{ c.doc }}#page={{page}}" target="_blank">币种依据 · PDF 第 {{page}} 页</a></small>
+  {% endfor %}{% endif %}
 </article>
 {% endif %}

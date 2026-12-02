@@ -15,7 +15,7 @@ app.json.ensure_ascii=False
 
 
 MODE_LABELS = {"bm25":"关键词检索", "vector":"语义检索", "hybrid":"混合检索", "rerank":"混合检索与重排"}
-STATUS_LABELS = {"calculated":"年度同比", "evidence":"原文证据", "answered":"模型草稿",
+STATUS_LABELS = {"calculated":"年度同比", "disclosed":"原表文字披露", "evidence":"原文证据", "answered":"模型草稿",
                  "insufficient":"证据不足", "invalid_model_output":"模型输出格式异常"}
 app.jinja_env.globals.update(mode_labels=MODE_LABELS, status_labels=STATUS_LABELS)
 

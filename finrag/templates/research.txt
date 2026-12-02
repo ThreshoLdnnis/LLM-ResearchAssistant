@@ -8,11 +8,13 @@
 {% if r.calculation %}{% set c=r.calculation %}{% if c.reason %}
 未能计算　{{c.reason}}
 {% else %}
-计算结果　{{c.company}} · {{c.scope}} · {{c.label}} · {{c.current.year}} 年同比 {{'%+.2f'|format(c.change)}}%
+计算结果　{{c.company}} · {{c.scope}} · {{c.label}} · {{c.current.year}} 年{% if c.reported_note %}原表同比栏“{{c.reported_note}}”，未列示百分比。
+{% else %}同比 {{'%+.2f'|format(c.change)}}%
 算式　（{{c.current.value}} − {{c.previous.value}}）÷ {{c.previous.value}} × 100%
-{% for row in [c.current,c.previous] %}{{row.year}} 年　{{row.value}} {{row.currency}} {{row.unit}}
+{% endif %}{% for row in [c.current,c.previous] %}{{row.year}} 年{% if row.comparison_basis %}（{{row.comparison_basis}}）{% endif %}　{{row.value}} {{row.currency}} {{row.unit}}
 {% for page in row.pages %}原文　{{url_for('pdf',doc=c.doc,_external=True)}}#page={{page}}
-{% endfor %}{% endfor %}{% endif %}{% endif %}
+{% endfor %}{% endfor %}{% for page in c.current.currency_pages if page not in c.current.pages %}币种依据　{{url_for('pdf',doc=c.doc,_external=True)}}#page={{page}}
+{% endfor %}{% endif %}{% endif %}
 {% if r.claims %}模型草稿
 {% for c in r.claims %}{{c.answer}}
 引文　{{c.quote}}

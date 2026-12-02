@@ -63,12 +63,24 @@ def inspect_reports(database):
                     fields = ("year", "value", "unit", "currency", "scope", "pages")
                     ref = reference[digest, metric]
                     reported = ref["披露同比(%)"]
-                    displayed = Decimal(str(calc["change"])).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+                    displayed = (Decimal(str(calc["change"])).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+                                 if calc["change"] is not None else None)
                     item["annual_yoy"][metric] = {
                         "status": result["status"], "change_pct": calc["change"],
                         "reference_amounts_match": matches_reference(calc, ref),
                         "reference_yoy_match": displayed == Decimal(reported) if reported else None,
-                        **{k: {f: calc[k][f] for f in fields} for k in ("current", "previous")}}
+                        **({"reported_note": calc["reported_note"],
+                            "reference_note_match": (
+                                not reported and calc["reported_note"].startswith(
+                                    "上年同期为正" if Decimal(ref["上年同期比较值"]) > 0 else "上年同期为负")
+                                and any(calc["reported_note"] in line and all(
+                                    format(abs(Decimal(ref[field])), "f") in line.replace(",", "")
+                                    for field in ("本期值","上年同期比较值"))
+                                    for line in rows[int(ref["PDF物理页"]) - 1][2].splitlines()))}
+                           if calc.get("reported_note") else {}),
+                        **{k: {**{f: calc[k][f] for f in fields},
+                               **({"comparison_basis": calc[k]["comparison_basis"]} if calc[k].get("comparison_basis") else {})}
+                           for k in ("current", "previous")}}
         else:
             if doc["type"] == "季报":
                 item["quarter_observations"] = [

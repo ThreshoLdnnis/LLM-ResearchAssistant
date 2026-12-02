@@ -30,11 +30,18 @@ def panel(doc, metrics, database=None):
                 change=round(100*(value/prior-1),4)
                 change_unit="%"
         previous[key]=(year,value)
+        summaries = [r for r in group if r.get("annual_summary")]
+        notes = {r["reported_change_note"] for r in summaries if r["reported_change_note"]}
+        if notes:
+            change = change_unit = None
         rows.append(dict(doc=doc,label=group[0]["label"],metric=metric,scope=scope,unit=unit,
                          currency=currency or None,published=group[0]["published"],
                          year=year,value=value,change=change,change_unit=change_unit,
                          status="ok" if value is not None else "conflict",
-                         pages=sorted({r["page"] for r in group})))
+                         pages=sorted({r["page"] for r in group}), summary=bool(summaries),
+                         comparison_basis="调整后" if any(r["comparison_basis"] for r in summaries) else None,
+                         currency_pages=sorted({p for r in summaries for p in r["currency_pages"]}),
+                         reported_note=next(iter(notes)) if len(notes)==1 else None))
     return rows
 
 
@@ -73,12 +80,23 @@ def annual_yoy(question, documents, allowed, database):
     rows = panel(doc["id"], {YOY_METRICS[label]}, database)
     current = [r for r in rows if r["scope"] == scope and r["year"] == year]
     previous = [r for r in rows if r["scope"] == scope and r["year"] == prior_year]
-    if len(current) != 1 or len(previous) != 1:
+    def resolve(period_rows):
+        if len(period_rows) == 1:
+            return period_rows[0]
+        # An unlabelled duplicate in the same unit may corroborate the summary.
+        summaries = [r for r in period_rows if r.get("summary")]
+        if len(summaries) == 1:
+            ref = summaries[0]
+            if all(r["value"] == ref["value"] and r["unit"] == ref["unit"]
+                   and r["currency"] in (None, ref["currency"]) for r in period_rows):
+                return ref
+    now, prior = resolve(current), resolve(previous)
+    if not now or not prior:
         return {"reason": "系统未能从所选年报中确定两期同口径金额。请核对原表的年份、主体和单位。"}
-    now, prior = current[0], previous[0]
+    note = now.get("reported_note")
     if (not now["currency"] or (now["currency"], now["unit"]) != (prior["currency"], prior["unit"])
-            or now["value"] is None or prior["value"] is None or now["change"] is None):
+            or now["value"] is None or prior["value"] is None or (not note and now["change"] is None)):
         return {"reason": "两期金额、币种、单位或比较基数未通过校验，无法计算同比。"}
     return dict(company=doc["company"], title=doc["title"], doc=doc["id"], scope=scope,
-                label=label, current=now, previous=prior, change=now["change"])
+                label=label, current=now, previous=prior, change=now["change"], reported_note=note)
 

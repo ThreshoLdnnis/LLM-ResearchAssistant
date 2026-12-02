@@ -23,16 +23,24 @@ def query_library(question, mode="bm25", generate=False, allowed=None, k=5, stra
     if any(term in question for term in ("同比", "去年", "上年", "上一年")):
         calculation = annual_yoy(question, documents(database), allowed, database)
         if calculation is not None:
-            return dict(status="insufficient" if "reason" in calculation else "calculated",
+            status = "insufficient" if "reason" in calculation else ("disclosed" if calculation.get("reported_note") else "calculated")
+            return dict(status=status,
                         calculation=calculation, claims=[], hits=[], usage=None, api_cost_usd=0,
                         rejected_claims=0, generation="本地计算", latency_ms=round((perf_counter()-started)*1000, 2))
     return ask(engine(database, strategy), question, mode, generate, allowed, k)
 
 
 def records(doc=None, kind="financial", database=DB):
+    from .annual_summary import annual_summary
     statement = {}
+    previous_doc = None
     for meta,page,layout in pages(database, doc):
         if kind == "financial":
+            if previous_doc != meta["id"] and meta["type"] == "年报":
+                for row in annual_summary(database, meta["id"], meta["sha256"], meta.get("year")):
+                    yield dict(row, doc=meta["id"], company=meta["company"], source_type=meta["type"],
+                               report_year=meta["year"], published=meta["published"])
+            previous_doc = meta["id"]
             yield from financial(meta,page,layout,statement=statement)
         elif kind == "narrative":
             yield from narratives(meta,page,layout)
