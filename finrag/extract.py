@@ -187,16 +187,26 @@ def quarter_columns(lines):
     return [name for _, name in sorted(positioned)]
 
 
-def quarterly_summary(meta, page, lines):
-    raw = [line for line in lines if line.strip()]
+def report_period(meta, opening=""):
+    """Return the consistent reporting year and quarter from a quarterly report title."""
+    opening_lines = [line for line in opening.splitlines() if line.strip()]
     titles = "".join(str(meta.get("title") or "").split()) + "\n" + "\n".join(
-        "".join(line.split()) for line in raw[:3])
+        "".join(line.split()) for line in opening_lines[:3])
     periods = {(year, int(q.translate(str.maketrans("一二三四", "1234")))) for year, q in QUARTER_TITLE.findall(titles)}
     if len(periods) != 1:
-        return
+        return None
     year, quarter = periods.pop()
     if meta.get("year") and str(meta["year"]) != year:
+        return None
+    return int(year), quarter
+
+
+def quarterly_summary(meta, page, lines):
+    raw = [line for line in lines if line.strip()]
+    period = report_period(meta, "\n".join(raw[:3]))
+    if period is None:
         return
+    year, quarter = period
     # Scan one contiguous header at a time. Require both YoY headings and both period headings.
     header_lines, columns = [], []
     for i, line in enumerate(raw):
@@ -238,6 +248,8 @@ def quarterly_summary(meta, page, lines):
                            period_kind=("quarter", "year_to_date")[j], period_label=QUARTER_HEADINGS[j],
                            value=value, unit=unit, currency="CNY" if currency else None,
                            reported_yoy_pct=number(yoy) if yoy.endswith("%") else None,
+                           amount_raw=amount, yoy_raw=yoy, reported_yoy_text=None,
+                           reported_yoy_status="disclosed" if yoy.endswith("%") else "not_disclosed",
                            value_status="disclosed" if value is not None else "not_disclosed",
                            quote=quote, header=header, evidence_type="table")
             break

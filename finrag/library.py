@@ -1,4 +1,5 @@
 from functools import lru_cache
+from itertools import groupby
 from .extract import financial, narratives, fields
 from .search import Search, chunks
 from .store import documents, pages, DB
@@ -18,8 +19,14 @@ def engine(database=DB, strategy="structure"):
 def query_library(question, mode="bm25", generate=False, allowed=None, k=5, strategy="structure", database=DB):
     from time import perf_counter
     from .answer import ask
+    from .quarterly import parse_quarterly, quarterly_answer
     from .series import annual_yoy
     started = perf_counter()
+    quarter_query = parse_quarterly(question)
+    if quarter_query:
+        status, quarterly = quarterly_answer(quarter_query, documents(database), allowed, database)
+        return dict(status=status, quarterly=quarterly, claims=[], hits=[], usage=None, api_cost_usd=0,
+                    rejected_claims=0, generation="原表取数", latency_ms=round((perf_counter()-started)*1000, 2))
     if any(term in question for term in ("同比", "去年", "上年", "上一年")):
         calculation = annual_yoy(question, documents(database), allowed, database)
         if calculation is not None:
@@ -31,18 +38,28 @@ def query_library(question, mode="bm25", generate=False, allowed=None, k=5, stra
 
 
 def records(doc=None, kind="financial", database=DB):
-    from .annual_summary import annual_summary
-    statement = {}
-    previous_doc = None
-    for meta,page,layout in pages(database, doc):
-        if kind == "financial":
-            if previous_doc != meta["id"] and meta["type"] == "年报":
+    layouts = pages(database, doc)
+    if kind == "financial":
+        from .annual_summary import annual_summary
+        from .quarter_extract import quarter_pdf_records
+        for _, report in groupby(layouts, key=lambda row: row[0]["id"]):
+            report_pages = list(report)
+            meta = report_pages[0][0]
+            if meta["type"] == "年报":
                 for row in annual_summary(database, meta["id"], meta["sha256"], meta.get("year")):
                     yield dict(row, doc=meta["id"], company=meta["company"], source_type=meta["type"],
                                report_year=meta["year"], published=meta["published"])
-            previous_doc = meta["id"]
-            yield from financial(meta,page,layout,statement=statement)
-        elif kind == "narrative":
+            quarterly = quarter_pdf_records(database, meta, report_pages) if meta["type"] == "季报" else ()
+            yield from quarterly
+            verified = {(r["metric"], r["period"]) for r in quarterly}
+            statement = {}
+            for _, page, layout in report_pages:
+                for row in financial(meta, page, layout, statement=statement):
+                    if not row.get("period_kind") or (row["metric"], row["period"]) not in verified:
+                        yield row
+        return
+    for meta,page,layout in layouts:
+        if kind == "narrative":
             yield from narratives(meta,page,layout)
         elif kind == "rows":
             for line in layout.splitlines():

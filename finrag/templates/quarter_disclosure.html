@@ -1,0 +1,21 @@
+{% macro period_text(row) -%}
+{{ row.period }}（{{ '单季' if row.period_kind == 'quarter' else '年初至期末累计' }}）
+{%- endmacro %}
+
+{% macro amount_text(row) -%}
+  {%- if row.value is none -%}
+    原表未披露金额{% if row.amount_note or row.amount_raw %}（{{ row.amount_note or row.amount_raw }}）{% endif %}
+  {%- else -%}
+    {{ row.amount_raw or "{:,}".format(row.value|int if row.value == row.value|int else row.value) }} {{ '人民币' if row.currency == 'CNY' else row.currency or '' }}{{ row.unit or '' }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro yoy_text(row) -%}
+  {%- if row.reported_yoy_pct is defined and row.reported_yoy_pct is not none -%}
+    {{ "%+.2f"|format(row.reported_yoy_pct) }}%
+  {%- elif row.reported_yoy_text -%}
+    “{{ row.reported_yoy_text }}”
+  {%- else -%}
+    原表未披露同比{% if row.yoy_raw %}（{{ row.yoy_raw }}）{% endif %}
+  {%- endif -%}
+{%- endmacro %}

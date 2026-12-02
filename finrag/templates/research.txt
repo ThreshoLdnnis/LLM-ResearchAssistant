@@ -3,7 +3,7 @@
 {{ run.created }} · {{ status_labels[r.status] }}
 
 资料范围　{% if run.selected and run.sources.get(run.selected) %}{{run.sources[run.selected].company}} · {{run.sources[run.selected].title}}{% else %}查询时的全部 {{run.library_count}} 份文档{% endif %}
-处理方式　{{'同口径年度同比计算' if r.calculation else mode_labels.get(run.mode,run.mode) }}
+处理方式　{% if r.calculation %}同口径年度同比计算{% elif r.quarterly %}读取季度表格的金额与同比披露{% else %}{{mode_labels.get(run.mode,run.mode)}}{% endif %}
 生成模式　{{r.generation}}
 {% if r.calculation %}{% set c=r.calculation %}{% if c.reason %}
 未能计算　{{c.reason}}
@@ -15,6 +15,20 @@
 {% for page in row.pages %}原文　{{url_for('pdf',doc=c.doc,_external=True)}}#page={{page}}
 {% endfor %}{% endfor %}{% for page in c.current.currency_pages if page not in c.current.pages %}币种依据　{{url_for('pdf',doc=c.doc,_external=True)}}#page={{page}}
 {% endfor %}{% endif %}{% endif %}
+{% if r.quarterly %}{% from 'quarter_disclosure.html' import period_text, amount_text, yoy_text %}{% set q=r.quarterly %}
+{% if q.reason %}证据不足　{{q.reason}}
+{% else %}季度结果　{{q.company}} · {{q.label}}{% if q.scope %} · {{q.scope}}口径{% endif %}
+文档　{{q.title}}
+{% for row in q.rows %}
+期间　{{ period_text(row) }}
+金额　{{ amount_text(row) }}
+原表同比　{{ yoy_text(row) }}
+出处　{{url_for('pdf',doc=q.doc,_external=True)}}#page={{row.page}}
+{% if row.header_page and row.header_page != row.page %}期间表头　{{url_for('pdf',doc=q.doc,_external=True)}}#page={{row.header_page}}
+{% endif %}{% for page in row.currency_pages|default([], true) if page != row.page and page != row.header_page %}币种依据　{{url_for('pdf',doc=q.doc,_external=True)}}#page={{page}}
+{% endfor %}{% if row.header %}表头　{{row.header}}
+{% endif %}{% if row.quote %}指标行　{{row.quote}}
+{% endif %}{% endfor %}{% endif %}{% endif %}
 {% if r.claims %}模型草稿
 {% for c in r.claims %}{{c.answer}}
 引文　{{c.quote}}

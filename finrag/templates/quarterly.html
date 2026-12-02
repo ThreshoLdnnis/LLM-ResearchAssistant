@@ -1,16 +1,15 @@
+{% from 'quarter_disclosure.html' import period_text, amount_text, yoy_text %}
 <section class="card">
   <h2>单季与累计披露</h2>
   {% for label, group in quarter_rows|groupby("label") %}
     <div class="doc">
       <h3>{{ label }}</h3>
       {% for row in group %}
-        <p>{{ row.period }}{% if row.period_label %}（{{ row.period_label }}）{% endif %}{% if row.scope %} · {{ row.scope }}{% endif %}<br>
-          {% if row.value is none %}<strong>原表为横线</strong>
-          {% else %}<strong>{{ "{:,}".format(row.value|int if row.value == row.value|int else row.value) }} {{ row.unit }}</strong>{% endif %}
-          {% if row.reported_yoy_pct is defined %} · 原表同比
-            {% if row.reported_yoy_pct is none %}—{% else %}{{ "%+.2f"|format(row.reported_yoy_pct) }}%{% endif %}
-          {% endif %}
-          · <a href="/pdf/{{ row.doc }}#page={{ row.page }}" target="_blank">第 {{ row.page }} 页</a>
+        <p>{{ period_text(row) if row.period_kind else row.period }}{% if row.scope %} · {{ row.scope }}口径{% endif %}<br>
+          <strong>{{ amount_text(row) }}</strong>
+          {% if row.reported_yoy_pct is defined %} · 原表同比 {{ yoy_text(row) }}{% endif %}
+          · <a href="{{ url_for('pdf', doc=row.doc) }}#page={{ row.page }}" target="_blank" rel="noopener">PDF 第 {{ row.page }} 页</a>
+          {% if row.header_page and row.header_page != row.page %} · <a href="{{ url_for('pdf', doc=row.doc) }}#page={{ row.header_page }}" target="_blank" rel="noopener">表头第 {{ row.header_page }} 页</a>{% endif %}
         </p>
       {% endfor %}
     </div>

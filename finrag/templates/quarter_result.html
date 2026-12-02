@@ -1,0 +1,36 @@
+{% from 'quarter_disclosure.html' import period_text, amount_text, yoy_text %}
+{% set q = result.quarterly %}
+{% if q.reason %}
+  <p>{{ q.reason }}</p>
+  {% if q.doc %}<a href="{{ url_for('pdf', doc=q.doc) }}" target="_blank" rel="noopener">打开{{ q.title }}</a>{% endif %}
+{% else %}
+  <article class="card">
+    <h3>{{ q.company }} · {{ q.label }}{% if q.scope %} · {{ q.scope }}口径{% endif %}</h3>
+    <p class="meta">{{ q.title }}</p>
+    <div class="quarter-disclosures">
+    {% for row in q.rows %}
+      <section class="quarter-disclosure">
+        <h4>{{ period_text(row) }}</h4>
+        <dl>
+          <div><dt>本期金额</dt><dd>{{ amount_text(row) }}</dd></div>
+          <div><dt>原表同比</dt><dd>{{ yoy_text(row) }}</dd></div>
+        </dl>
+        <a href="{{ url_for('pdf', doc=q.doc) }}#page={{ row.page }}" target="_blank" rel="noopener">金额及同比 · PDF 第 {{ row.page }} 页</a>
+        {% if row.header_page and row.header_page != row.page %}
+        <a href="{{ url_for('pdf', doc=q.doc) }}#page={{ row.header_page }}" target="_blank" rel="noopener">期间表头 · PDF 第 {{ row.header_page }} 页</a>
+        {% endif %}
+        {% for page in row.currency_pages|default([], true) if page != row.page and page != row.header_page %}
+        <a href="{{ url_for('pdf', doc=q.doc) }}#page={{ page }}" target="_blank" rel="noopener">币种依据 · PDF 第 {{ page }} 页</a>
+        {% endfor %}
+        {% if row.header or row.quote %}
+          <details>
+            <summary>展开表头和指标行</summary>
+            <pre>{{ row.header or '' }}{% if row.header and row.quote %}
+{% endif %}{{ row.quote or '' }}</pre>
+          </details>
+        {% endif %}
+      </section>
+    {% endfor %}
+    </div>
+  </article>
+{% endif %}

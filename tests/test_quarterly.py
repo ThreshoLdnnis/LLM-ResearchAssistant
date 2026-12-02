@@ -1,6 +1,7 @@
 import unittest
 
-from finrag.extract import financial
+from finrag.extract import financial, report_period
+from finrag.quarter_extract import currency_proof, fact, group_layout_records, period_cells
 
 
 META = dict(id="quarter", company="样例", type="季报", title="2024年第三季度报告",
@@ -37,3 +38,38 @@ class QuarterlySummaryTests(unittest.TestCase):
         self.assertEqual(financial(dict(META,year=2023), 1, layout), [])
         self.assertEqual(financial(dict(META,title="报告"), 1, layout), [])
         self.assertEqual(financial(dict(META,type="年报"), 1, layout), [])
+
+    def test_statement_period_and_raw_indicators(self):
+        head = ["项目", "2024 年7–9 月", "本报告期较上年同期\n增减(%)",
+                "2024年1-9月", "年初至报告期末较上年同期增减(%)"]
+        self.assertEqual(period_cells(head, 2024, 3), (1, 2, 3, 4))
+        self.assertIsNone(period_cells(head, 2023, 3))
+        self.assertEqual(report_period(META), (2024, 3))
+        self.assertIsNone(report_period(META, "\n2024年第一季度报告"))
+        evidence = dict(page=2, header_page=1)
+        label = "经营活动产生的现金流量净额"
+        amount = fact(3, 2024, "year_to_date", label, "百万元", "(265,054)", "(210.78)", True, evidence)
+        self.assertEqual((amount["value"], amount["reported_yoy_pct"]), (-265054, -210.78))
+        self.assertEqual((amount["page"], amount["header_page"]), (2, 1))
+        self.assertEqual((amount["amount_raw"], amount["yoy_raw"]), ("(265,054)", "(210.78)"))
+        missing = fact(3, 2024, "quarter", label, "百万元", "不适用", "不适用", True, evidence)
+        self.assertEqual((missing["value_status"], missing["reported_yoy_status"]), ("not_disclosed", "not_disclosed"))
+        self.assertIsNone(fact(3, 2024, "quarter", label, "百万元", "", "", True, evidence))
+
+    def test_currency_requires_consolidated_financial_unit(self):
+        cover = (META, 1, "2024年第三季度报告\n证券代码：000651")
+        domestic = (META, 4, "合并年初到报告期末现金流量表\n单位：元")
+        self.assertEqual(currency_proof([cover, domestic], "元"), ("A股合并报表单位", [1, 4]))
+        self.assertIsNone(currency_proof([cover, domestic], "千元"))
+        foreign = (META, 5, "合并利润表\n单位：元 币种：美元")
+        self.assertIsNone(currency_proof([cover, domestic, foreign], "元"))
+
+    def test_group_summary_preserves_cumulative_cash_comparative(self):
+        text = ("本集团主要会计数据及财务指标\n"
+                "（人民币百万元，特别注明除外）  2024年1-9月  2023年1-9月  同比增减(%)\n"
+                "经营活动产生的现金流量净额  287,233  53,648  435.40")
+        rows = list(group_layout_records([(META, 3, text)], 2024, 3))
+        self.assertEqual((rows[0]["value"], rows[0]["previous_value"]), (287233, 53648))
+        self.assertEqual((rows[0]["reported_yoy_pct"], rows[1]["value_status"]), (435.4, "not_disclosed"))
+        self.assertNotIn("previous_value", rows[1])
+        self.assertIn("只列示1–9月累计", rows[1]["amount_note"])

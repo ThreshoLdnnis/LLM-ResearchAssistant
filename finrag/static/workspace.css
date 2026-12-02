@@ -23,3 +23,36 @@ h1,h2,h3,p{margin:0}h1{font:650 clamp(32px,3.45vw,53px)/1.25 var(--serif);letter
 @media(max-width:1050px){.rail{width:193px;padding-inline:12px}.sheet{margin-left:193px}.content{padding-inline:28px}.quick-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}.shortcut{gap:6px}.shortcut>.icon{display:none}}
 @media(max-width:720px){.rail{display:none;top:56px;width:215px;box-shadow:10px 12px 24px #2027351a}.nav-open .rail{display:flex}.sheet{margin:0}.topbar{position:sticky;top:0;z-index:5;background:#fff;min-height:56px;padding:0 16px;justify-content:flex-start}.nav-toggle{display:grid;place-items:center;border:none;background:#f3f2f8;border-radius:6px;width:34px;height:34px}.search-link{margin-left:auto}.search-link kbd{display:none}.content,.content.home{padding:29px 18px 46px}.home-heading h1{font-size:35px}.quick{margin:24px 0}.quick-grid{grid-template-columns:1fr}.shortcut{padding:9px 12px}.shortcut span:nth-child(2){display:flex;align-items:center;justify-content:space-between;gap:6px}.shortcut small{margin:0}.shortcut>.icon{display:inline-block;align-self:center}.doc-row time{display:none}.page-heading{align-items:flex-start}.page-heading .secondary,.page-heading .primary{font-size:12px;padding:7px}.composer{padding:15px 12px 11px}.composer-bar{gap:5px}.option-toggle span:not(.icon){display:none}.query-options{gap:9px}.scope{max-width:66%}.brand{padding-bottom:20px}.card,.panel,.audit,.excerpt{padding:15px}.rail-docs{margin-top:14px}.actions{gap:9px}.audit dl{grid-template-columns:1fr;gap:3px}.audit dd{margin-bottom:8px}}
 @media print{.rail,.topbar,.skip,.secondary,.back,.text-link,.upload{display:none!important}.sheet{margin:0}.content{max-width:none;padding:0}body{font-size:11pt}.panel,.excerpt{break-inside:avoid}}
+
+.quarter-disclosures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.quarter-disclosure {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-width: 0;
+  padding: 14px;
+}
+.quarter-disclosure h4 { margin: 0; font-size: 15px; }
+.quarter-disclosure dl { margin: 12px 0; }
+.quarter-disclosure dl div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 10px;
+  margin-bottom: 6px;
+}
+.quarter-disclosure dt { color: var(--muted); font-size: 13px; }
+.quarter-disclosure dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.quarter-disclosure a { display: block; font-size: 13px; margin-top: 5px; }
+.quarter-disclosure details { margin-top: 12px; font-size: 13px; }
+.quarter-disclosure pre {
+  font: inherit;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
