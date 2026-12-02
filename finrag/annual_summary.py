@@ -30,11 +30,12 @@ def currency_evidence(layouts):
     for page, layout in layouts:
         text = compact(layout)
         if re.search(r"(?:报告货币|列报货币)(?:为|是|采用)(?:美元|港元|港币|欧元|日元|英镑)"
-                     r"|(?:本财务报表|合并财务报表)以(?:美元|港元|港币|欧元|日元|英镑)(?:列报|列示|呈列)", text):
+                     r"|(?:本财务报表|合并财务报表)以(?:美元|港元|港币|欧元|日元|英镑)(?:列报|列示|呈列)"
+                     r"|以(?:美元|港元|港币|欧元|日元|英镑)作为记账本位币和报告货币", text):
             return None
         if re.search(r"以人民币作为记账本位币和报告货币|货币单位以人民币列示|编制财务报表采用的币种为人民币", text):
             basis = (page, "年报列明报告币种")
-        issuer_section = re.search(r"记账本位币公司(?:采用|以)人民币(?:作为|为)记账本位币[。；]", text)
+        issuer_section = re.search(r"记账本位币(?:本公司|公司|本集团)?(?:采用|以)人民币(?:作为|为)记账本位币[。；]", text)
         if issuer_section or re.search(r"本公司(?:采用|以)人民币(?:作为|为)记账本位币|本公司的记账本位币为人民币", text):
             functional = (page, "人民币记账本位币")
             if basis is None:

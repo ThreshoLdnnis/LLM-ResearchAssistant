@@ -31,6 +31,8 @@ class AnnualSummaryTests(unittest.TestCase):
         audit = (68, "后附的财务报表在所有重大方面按照企业会计准则的规定编制")
         heading = "四、记账本位币\n"
         self.assertEqual(currency_evidence([audit, (95, heading + "公司以人民币为记账本位币。")])[1], [68, 95])
+        self.assertEqual(currency_evidence([audit, (95, heading + "以人民币为记账本位币。")])[1], [68, 95])
+        self.assertIsNone(currency_evidence([audit, (95, "以人民币为记账本位币。")]))
         self.assertIsNone(currency_evidence([audit, (95, heading + "子公司以人民币为记账本位币。")]))
         self.assertIsNone(currency_evidence([(4, "本公司采用人民币作为记账本位币。")]))
         self.assertIsNone(currency_evidence([(4, "以人民币作为记账本位币和报告货币。"),

@@ -1,0 +1,197 @@
+{
+  "source": {
+    "company": "洋河股份",
+    "title": "洋河股份2024年年度报告",
+    "year": 2024,
+    "type": "年报",
+    "published": "2025-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223370519.PDF",
+    "sha256": "436928c6acaac79332794412514d191c7e60451e2c093e91a954aebfbde379a2"
+  },
+  "pages": 173,
+  "predictions": {
+    "营业收入": {
+      "question": "洋河股份2024年合并营业收入同比增长了多少？",
+      "status": "calculated",
+      "calculation": {
+        "company": "洋河股份",
+        "title": "洋河股份2024年年度报告",
+        "doc": "436928c6acaac7933279",
+        "scope": "集团",
+        "label": "营业收入",
+        "current": {
+          "doc": "436928c6acaac7933279",
+          "label": "营业收入",
+          "metric": "revenue",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-29",
+          "year": "2024",
+          "value": 28876296993.56,
+          "change": -12.8296,
+          "change_unit": "%",
+          "status": "ok",
+          "pages": [
+            7
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            68,
+            95
+          ],
+          "reported_note": null
+        },
+        "previous": {
+          "doc": "436928c6acaac7933279",
+          "label": "营业收入",
+          "metric": "revenue",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-29",
+          "year": "2023",
+          "value": 33126277551.51,
+          "change": null,
+          "change_unit": null,
+          "status": "ok",
+          "pages": [
+            7
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            68,
+            95
+          ],
+          "reported_note": null
+        },
+        "change": -12.8296,
+        "reported_note": null
+      }
+    },
+    "归母净利润": {
+      "question": "洋河股份2024年合并归母净利润同比增长了多少？",
+      "status": "calculated",
+      "calculation": {
+        "company": "洋河股份",
+        "title": "洋河股份2024年年度报告",
+        "doc": "436928c6acaac7933279",
+        "scope": "集团",
+        "label": "归母净利润",
+        "current": {
+          "doc": "436928c6acaac7933279",
+          "label": "归属于上市公司股东的净利润",
+          "metric": "parent_profit",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-29",
+          "year": "2024",
+          "value": 6673388602.12,
+          "change": -33.3723,
+          "change_unit": "%",
+          "status": "ok",
+          "pages": [
+            7
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            68,
+            95
+          ],
+          "reported_note": null
+        },
+        "previous": {
+          "doc": "436928c6acaac7933279",
+          "label": "归属于上市公司股东的净利润",
+          "metric": "parent_profit",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-29",
+          "year": "2023",
+          "value": 10015930040.27,
+          "change": null,
+          "change_unit": null,
+          "status": "ok",
+          "pages": [
+            7
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            68,
+            95
+          ],
+          "reported_note": null
+        },
+        "change": -33.3723,
+        "reported_note": null
+      }
+    },
+    "经营现金流净额": {
+      "question": "洋河股份2024年合并经营现金流净额同比增长了多少？",
+      "status": "calculated",
+      "calculation": {
+        "company": "洋河股份",
+        "title": "洋河股份2024年年度报告",
+        "doc": "436928c6acaac7933279",
+        "scope": "集团",
+        "label": "经营现金流净额",
+        "current": {
+          "doc": "436928c6acaac7933279",
+          "label": "经营活动产生的现金流量净额",
+          "metric": "operating_cash_flow",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-29",
+          "year": "2024",
+          "value": 4628711237.28,
+          "change": -24.4936,
+          "change_unit": "%",
+          "status": "ok",
+          "pages": [
+            7
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            68,
+            95
+          ],
+          "reported_note": null
+        },
+        "previous": {
+          "doc": "436928c6acaac7933279",
+          "label": "经营活动产生的现金流量净额",
+          "metric": "operating_cash_flow",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-29",
+          "year": "2023",
+          "value": 6130220867.96,
+          "change": null,
+          "change_unit": null,
+          "status": "ok",
+          "pages": [
+            7
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            68,
+            95
+          ],
+          "reported_note": null
+        },
+        "change": -24.4936,
+        "reported_note": null
+      }
+    }
+  }
+}

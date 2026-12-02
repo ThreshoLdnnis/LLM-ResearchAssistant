@@ -1,0 +1,35 @@
+{
+  "source": {
+    "company": "泸州老窖",
+    "title": "泸州老窖2024年年度报告",
+    "year": 2024,
+    "type": "年报",
+    "published": "2025-04-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223350383.pdf",
+    "sha256": "4c8ab78fac56032945e2ad789fddbc5b6e254251f497eb20c04b73016a03b4de"
+  },
+  "pages": 195,
+  "predictions": {
+    "营业收入": {
+      "question": "泸州老窖2024年合并营业收入同比增长了多少？",
+      "status": "insufficient",
+      "calculation": {
+        "reason": "系统未能从所选年报中确定两期同口径金额。请核对原表的年份、主体和单位。"
+      }
+    },
+    "归母净利润": {
+      "question": "泸州老窖2024年合并归母净利润同比增长了多少？",
+      "status": "insufficient",
+      "calculation": {
+        "reason": "系统未能从所选年报中确定两期同口径金额。请核对原表的年份、主体和单位。"
+      }
+    },
+    "经营现金流净额": {
+      "question": "泸州老窖2024年合并经营现金流净额同比增长了多少？",
+      "status": "insufficient",
+      "calculation": {
+        "reason": "系统未能从所选年报中确定两期同口径金额。请核对原表的年份、主体和单位。"
+      }
+    }
+  }
+}

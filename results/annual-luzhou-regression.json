@@ -1,0 +1,197 @@
+{
+  "source": {
+    "company": "泸州老窖",
+    "title": "泸州老窖2024年年度报告",
+    "year": 2024,
+    "type": "年报",
+    "published": "2025-04-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223350383.pdf",
+    "sha256": "4c8ab78fac56032945e2ad789fddbc5b6e254251f497eb20c04b73016a03b4de"
+  },
+  "pages": 195,
+  "predictions": {
+    "营业收入": {
+      "question": "泸州老窖2024年合并营业收入同比增长了多少？",
+      "status": "calculated",
+      "calculation": {
+        "company": "泸州老窖",
+        "title": "泸州老窖2024年年度报告",
+        "doc": "4c8ab78fac56032945e2",
+        "scope": "集团",
+        "label": "营业收入",
+        "current": {
+          "doc": "4c8ab78fac56032945e2",
+          "label": "营业收入",
+          "metric": "revenue",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-28",
+          "year": "2024",
+          "value": 31196248208.33,
+          "change": 3.1851,
+          "change_unit": "%",
+          "status": "ok",
+          "pages": [
+            8
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            84,
+            110
+          ],
+          "reported_note": null
+        },
+        "previous": {
+          "doc": "4c8ab78fac56032945e2",
+          "label": "营业收入",
+          "metric": "revenue",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-28",
+          "year": "2023",
+          "value": 30233301388.26,
+          "change": null,
+          "change_unit": null,
+          "status": "ok",
+          "pages": [
+            8
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            84,
+            110
+          ],
+          "reported_note": null
+        },
+        "change": 3.1851,
+        "reported_note": null
+      }
+    },
+    "归母净利润": {
+      "question": "泸州老窖2024年合并归母净利润同比增长了多少？",
+      "status": "calculated",
+      "calculation": {
+        "company": "泸州老窖",
+        "title": "泸州老窖2024年年度报告",
+        "doc": "4c8ab78fac56032945e2",
+        "scope": "集团",
+        "label": "归母净利润",
+        "current": {
+          "doc": "4c8ab78fac56032945e2",
+          "label": "归属于上市公司股东的净利润",
+          "metric": "parent_profit",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-28",
+          "year": "2024",
+          "value": 13472986476.01,
+          "change": 1.7106,
+          "change_unit": "%",
+          "status": "ok",
+          "pages": [
+            8
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            84,
+            110
+          ],
+          "reported_note": null
+        },
+        "previous": {
+          "doc": "4c8ab78fac56032945e2",
+          "label": "归属于上市公司股东的净利润",
+          "metric": "parent_profit",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-28",
+          "year": "2023",
+          "value": 13246394700.59,
+          "change": null,
+          "change_unit": null,
+          "status": "ok",
+          "pages": [
+            8
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            84,
+            110
+          ],
+          "reported_note": null
+        },
+        "change": 1.7106,
+        "reported_note": null
+      }
+    },
+    "经营现金流净额": {
+      "question": "泸州老窖2024年合并经营现金流净额同比增长了多少？",
+      "status": "calculated",
+      "calculation": {
+        "company": "泸州老窖",
+        "title": "泸州老窖2024年年度报告",
+        "doc": "4c8ab78fac56032945e2",
+        "scope": "集团",
+        "label": "经营现金流净额",
+        "current": {
+          "doc": "4c8ab78fac56032945e2",
+          "label": "经营活动产生的现金流量净额",
+          "metric": "operating_cash_flow",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-28",
+          "year": "2024",
+          "value": 19181768363.65,
+          "change": 80.1382,
+          "change_unit": "%",
+          "status": "ok",
+          "pages": [
+            8
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            84,
+            110
+          ],
+          "reported_note": null
+        },
+        "previous": {
+          "doc": "4c8ab78fac56032945e2",
+          "label": "经营活动产生的现金流量净额",
+          "metric": "operating_cash_flow",
+          "scope": "集团",
+          "unit": "元",
+          "currency": "CNY",
+          "published": "2025-04-28",
+          "year": "2023",
+          "value": 10648364935.46,
+          "change": null,
+          "change_unit": null,
+          "status": "ok",
+          "pages": [
+            8
+          ],
+          "summary": true,
+          "comparison_basis": null,
+          "currency_pages": [
+            84,
+            110
+          ],
+          "reported_note": null
+        },
+        "change": 80.1382,
+        "reported_note": null
+      }
+    }
+  }
+}
