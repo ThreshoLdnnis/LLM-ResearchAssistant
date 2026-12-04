@@ -1,0 +1,1196 @@
+{
+  "documents": 6,
+  "complete_correct": 6,
+  "core_fields_total": 30,
+  "core_fields_correct": 30,
+  "core_counts": {
+    "gross_cash_total": 6,
+    "gross_cash_correct": 6,
+    "per_share_total": 6,
+    "per_share_correct": 6,
+    "record_date_total": 6,
+    "record_date_correct": 6,
+    "ex_date_total": 6,
+    "ex_date_correct": 6,
+    "payment_date_total": 6,
+    "payment_date_correct": 6
+  },
+  "targeted_total": 12,
+  "targeted_correct": 12,
+  "rejection_total": 2,
+  "rejection_correct": 2,
+  "cases": [
+    {
+      "expected": {
+        "company": "招商银行",
+        "year": "2024",
+        "scope": "A股",
+        "currency": "CNY",
+        "tax_basis": "含税",
+        "gross_amount": "2.000",
+        "gross_shares": "1",
+        "per_share": "2.000",
+        "record_date": "2025-07-10",
+        "ex_date": "2025-07-11",
+        "payment_date": "2025-07-11",
+        "gross_pages": "1",
+        "record_pages": "1|2",
+        "ex_pages": "1|2",
+        "payment_pages": "1|2",
+        "withheld_amount": "1.800",
+        "withheld_shares": "1",
+        "withheld_pages": "2|3",
+        "ex_price_adjustment_per_share": "",
+        "ex_price_reference_pages": "",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-07-04/1224071313.PDF",
+        "sha256": "83ce0619274beb6fba79a5093722aa19d93f10cb54e2b1ba13926eda1fd152ea"
+      },
+      "question": "招商银行2024年度A股分红实施方案是什么？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_share": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "record_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "ex_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利人民币2.000元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每股派2.000元（含税）",
+          "amount": "2.000",
+          "shares": 1,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利人民币2.000元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_share",
+          "label": "每股现金红利",
+          "value": "2 元/股（含税）",
+          "amount": "2",
+          "shares": 1,
+          "source_basis": "公告每股原值"
+        },
+        {
+          "key": "record_date",
+          "label": "股权登记日",
+          "value": "2025-07-10",
+          "page": 1,
+          "quote": "股份类别    股权登记日   最后交易日   除权（息）日  现金红利发放日\nA 股          2025/7/10      －           2025/7/11        2025/7/11",
+          "source_basis": "A股日期表"
+        },
+        {
+          "key": "ex_date",
+          "label": "除息日",
+          "value": "2025-07-11",
+          "page": 1,
+          "quote": "股份类别    股权登记日   最后交易日   除权（息）日  现金红利发放日\nA 股          2025/7/10      －           2025/7/11        2025/7/11",
+          "source_basis": "A股日期表"
+        },
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-07-11",
+          "page": 1,
+          "quote": "股份类别    股权登记日   最后交易日   除权（息）日  现金红利发放日\nA 股          2025/7/10      －           2025/7/11        2025/7/11",
+          "source_basis": "A股日期表"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "company": "兴业银行",
+        "year": "2024",
+        "scope": "A股",
+        "currency": "CNY",
+        "tax_basis": "含税",
+        "gross_amount": "1.06",
+        "gross_shares": "1",
+        "per_share": "1.06",
+        "record_date": "2025-06-19",
+        "ex_date": "2025-06-20",
+        "payment_date": "2025-06-20",
+        "gross_pages": "1|2",
+        "record_pages": "1|2",
+        "ex_pages": "1|2",
+        "payment_pages": "1|2",
+        "withheld_amount": "0.954",
+        "withheld_shares": "1",
+        "withheld_pages": "3",
+        "ex_price_adjustment_per_share": "",
+        "ex_price_reference_pages": "",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-06-16/1223880096.PDF",
+        "sha256": "1024fc851d41891d6c9fb080e1185ef29e931b3113fd8a598921f904b292f024"
+      },
+      "question": "兴业银行2024年度A股分红实施方案是什么？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_share": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "record_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "ex_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利1.06元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每股派1.06元（含税）",
+          "amount": "1.06",
+          "shares": 1,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利1.06元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_share",
+          "label": "每股现金红利",
+          "value": "1.06 元/股（含税）",
+          "amount": "1.06",
+          "shares": 1,
+          "source_basis": "公告每股原值"
+        },
+        {
+          "key": "record_date",
+          "label": "股权登记日",
+          "value": "2025-06-19",
+          "page": 1,
+          "quote": "股份类别   股权登记日  最后交易日  除权（息）日 现金红利发放日\nＡ股          2025/6/19    －          2025/6/20       2025/6/20",
+          "source_basis": "A股日期表"
+        },
+        {
+          "key": "ex_date",
+          "label": "除息日",
+          "value": "2025-06-20",
+          "page": 1,
+          "quote": "股份类别   股权登记日  最后交易日  除权（息）日 现金红利发放日\nＡ股          2025/6/19    －          2025/6/20       2025/6/20",
+          "source_basis": "A股日期表"
+        },
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-06-20",
+          "page": 1,
+          "quote": "股份类别   股权登记日  最后交易日  除权（息）日 现金红利发放日\nＡ股          2025/6/19    －          2025/6/20       2025/6/20",
+          "source_basis": "A股日期表"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "company": "美的集团",
+        "year": "2024",
+        "scope": "A股",
+        "currency": "CNY",
+        "tax_basis": "含税",
+        "gross_amount": "35",
+        "gross_shares": "10",
+        "per_share": "3.5",
+        "record_date": "2025-06-11",
+        "ex_date": "2025-06-12",
+        "payment_date": "2025-06-12",
+        "gross_pages": "1|2",
+        "record_pages": "1|2",
+        "ex_pages": "1|2",
+        "payment_pages": "1|2",
+        "withheld_amount": "31.5",
+        "withheld_shares": "10",
+        "withheld_pages": "2",
+        "ex_price_adjustment_per_share": "3.4788428",
+        "ex_price_reference_pages": "1|3",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-06-06/1223787314.PDF",
+        "sha256": "d9bb47f27deb4b2eb3fce504509d826c2fa6df3f17664feab24b5e0e2ddfbe3c"
+      },
+      "question": "美的集团2024年度A股分红实施方案是什么？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_share": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "record_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "ex_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 2,
+          "quote": "每10 股派\n发现金35 元（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每10股派35元（含税）",
+          "amount": "35",
+          "shares": 10,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 2,
+          "quote": "每10 股派\n发现金35 元（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_share",
+          "label": "每股现金红利",
+          "value": "3.5 元/股（含税）",
+          "amount": "3.5",
+          "shares": 1,
+          "source_basis": "按公告原单位换算"
+        },
+        {
+          "key": "record_date",
+          "label": "股权登记日",
+          "value": "2025-06-11",
+          "page": 1,
+          "quote": "股权登记日为2025 年6 月11 日",
+          "source_basis": "公告实施日期"
+        },
+        {
+          "key": "ex_date",
+          "label": "除息日",
+          "value": "2025-06-12",
+          "page": 1,
+          "quote": "除息日及现金红利发放日为2025 年6 月12 日",
+          "source_basis": "公告实施日期"
+        },
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-06-12",
+          "page": 1,
+          "quote": "除息日及现金红利发放日为2025 年6 月12 日",
+          "source_basis": "公告实施日期"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "company": "格力电器",
+        "year": "2024",
+        "scope": "A股",
+        "currency": "CNY",
+        "tax_basis": "含税",
+        "gross_amount": "20.00",
+        "gross_shares": "10",
+        "per_share": "2.00",
+        "record_date": "2025-08-28",
+        "ex_date": "2025-08-29",
+        "payment_date": "2025-08-29",
+        "gross_pages": "1|2",
+        "record_pages": "2",
+        "ex_pages": "2",
+        "payment_pages": "2",
+        "withheld_amount": "18.000000",
+        "withheld_shares": "10",
+        "withheld_pages": "2",
+        "ex_price_adjustment_per_share": "1.9941918",
+        "ex_price_reference_pages": "1|3",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-08-22/1224534765.PDF",
+        "sha256": "8d4b488560f9d3ec81c9349757cda9d9bdee4cdbbecb97911761e2f6a93b4b64"
+      },
+      "question": "格力电器2024年度A股分红实施方案是什么？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_share": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "record_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "ex_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 1,
+          "quote": "每10 股派发现金股利20.00 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每10股派20.00元（含税）",
+          "amount": "20.00",
+          "shares": 10,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 1,
+          "quote": "每10 股派发现金股利20.00 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_share",
+          "label": "每股现金红利",
+          "value": "2 元/股（含税）",
+          "amount": "2",
+          "shares": 1,
+          "source_basis": "按公告原单位换算"
+        },
+        {
+          "key": "record_date",
+          "label": "股权登记日",
+          "value": "2025-08-28",
+          "page": 2,
+          "quote": "股权登记日为：2025 年8 月28 日",
+          "source_basis": "公告实施日期"
+        },
+        {
+          "key": "ex_date",
+          "label": "除息日",
+          "value": "2025-08-29",
+          "page": 2,
+          "quote": "除权除息日为：2025 年8\n月29 日",
+          "source_basis": "公告实施日期"
+        },
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-08-29",
+          "page": 2,
+          "quote": "现金红利将于2025 年\n8 月29 日通过股东托管证券公司（或其他托管机构）直接划入其资金账户",
+          "source_basis": "公告实施日期"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "company": "贵州茅台",
+        "year": "2024",
+        "scope": "A股",
+        "currency": "CNY",
+        "tax_basis": "含税",
+        "gross_amount": "27.673",
+        "gross_shares": "1",
+        "per_share": "27.673",
+        "record_date": "2025-06-25",
+        "ex_date": "2025-06-26",
+        "payment_date": "2025-06-26",
+        "gross_pages": "2",
+        "record_pages": "1|3",
+        "ex_pages": "1|3",
+        "payment_pages": "1|3",
+        "withheld_amount": "24.9057",
+        "withheld_shares": "1",
+        "withheld_pages": "4|5",
+        "ex_price_adjustment_per_share": "27.600",
+        "ex_price_reference_pages": "2|3",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-06-20/1223934491.PDF",
+        "sha256": "8ff3e6e370c75cece700e5474337c8ecf1adb87b01a1a696bae02fd25982af3b"
+      },
+      "question": "贵州茅台2024年度A股分红实施方案是什么？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_share": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "record_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "ex_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 2,
+          "quote": "每股派发现金红利27.673 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每股派27.673元（含税）",
+          "amount": "27.673",
+          "shares": 1,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 2,
+          "quote": "每股派发现金红利27.673 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_share",
+          "label": "每股现金红利",
+          "value": "27.673 元/股（含税）",
+          "amount": "27.673",
+          "shares": 1,
+          "source_basis": "公告每股原值"
+        },
+        {
+          "key": "record_date",
+          "label": "股权登记日",
+          "value": "2025-06-25",
+          "page": 1,
+          "quote": "股份类别 股权登记日 最后交易日 除权（息）日 现金红利发放日\nＡ股        2025/6/25   －            2025/6/26         2025/6/26",
+          "source_basis": "A股日期表"
+        },
+        {
+          "key": "ex_date",
+          "label": "除息日",
+          "value": "2025-06-26",
+          "page": 1,
+          "quote": "股份类别 股权登记日 最后交易日 除权（息）日 现金红利发放日\nＡ股        2025/6/25   －            2025/6/26         2025/6/26",
+          "source_basis": "A股日期表"
+        },
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-06-26",
+          "page": 1,
+          "quote": "股份类别 股权登记日 最后交易日 除权（息）日 现金红利发放日\nＡ股        2025/6/25   －            2025/6/26         2025/6/26",
+          "source_basis": "A股日期表"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "company": "五粮液",
+        "year": "2024",
+        "scope": "A股",
+        "currency": "CNY",
+        "tax_basis": "含税",
+        "gross_amount": "31.69",
+        "gross_shares": "10",
+        "per_share": "3.169",
+        "record_date": "2025-07-17",
+        "ex_date": "2025-07-18",
+        "payment_date": "2025-07-18",
+        "gross_pages": "1|2",
+        "record_pages": "2",
+        "ex_pages": "2",
+        "payment_pages": "2",
+        "withheld_amount": "28.521",
+        "withheld_shares": "10",
+        "withheld_pages": "2",
+        "ex_price_adjustment_per_share": "",
+        "ex_price_reference_pages": "",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-07-12/1224145916.PDF",
+        "sha256": "08b5821f5451da53395d3f015a1e4649a39ee1105e90aa5f374233ad5170cf76"
+      },
+      "question": "五粮液2024年度A股分红实施方案是什么？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_share": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "record_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "ex_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 2,
+          "quote": "每10 股派31.69 元人民币现\n金（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每10股派31.69元（含税）",
+          "amount": "31.69",
+          "shares": 10,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 2,
+          "quote": "每10 股派31.69 元人民币现\n金（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_share",
+          "label": "每股现金红利",
+          "value": "3.169 元/股（含税）",
+          "amount": "3.169",
+          "shares": 1,
+          "source_basis": "按公告原单位换算"
+        },
+        {
+          "key": "record_date",
+          "label": "股权登记日",
+          "value": "2025-07-17",
+          "page": 2,
+          "quote": "股权登记日：2025 年7 月17 日",
+          "source_basis": "公告实施日期"
+        },
+        {
+          "key": "ex_date",
+          "label": "除息日",
+          "value": "2025-07-18",
+          "page": 2,
+          "quote": "除权除息日：2025 年7 月18 日",
+          "source_basis": "公告实施日期"
+        },
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-07-18",
+          "page": 2,
+          "quote": "现金红利\n将于2025 年7 月18 日通过股东托管证券公司（或其他托管机构）直\n接划入其资金账户",
+          "source_basis": "公告实施日期"
+        }
+      ]
+    }
+  ],
+  "targeted_cases": [
+    {
+      "question": "招商银行2024年度A股每10股派多少？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_ten": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利人民币2.000元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每股派2.000元（含税）",
+          "amount": "2.000",
+          "shares": 1,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利人民币2.000元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_ten",
+          "label": "每十股现金红利",
+          "value": "20 元/10股（含税）",
+          "amount": "20",
+          "shares": 10,
+          "source_basis": "按公告原单位换算"
+        }
+      ]
+    },
+    {
+      "question": "招商银行2024年度A股现金红利发放日是哪天？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-07-11",
+          "page": 1,
+          "quote": "股份类别    股权登记日   最后交易日   除权（息）日  现金红利发放日\nA 股          2025/7/10      －           2025/7/11        2025/7/11",
+          "source_basis": "A股日期表"
+        }
+      ]
+    },
+    {
+      "question": "兴业银行2024年度A股每10股派多少？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_ten": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利1.06元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每股派1.06元（含税）",
+          "amount": "1.06",
+          "shares": 1,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 1,
+          "quote": "A 股每股现金红利1.06元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_ten",
+          "label": "每十股现金红利",
+          "value": "10.6 元/10股（含税）",
+          "amount": "10.6",
+          "shares": 10,
+          "source_basis": "按公告原单位换算"
+        }
+      ]
+    },
+    {
+      "question": "兴业银行2024年度A股现金红利发放日是哪天？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-06-20",
+          "page": 1,
+          "quote": "股份类别   股权登记日  最后交易日  除权（息）日 现金红利发放日\nＡ股          2025/6/19    －          2025/6/20       2025/6/20",
+          "source_basis": "A股日期表"
+        }
+      ]
+    },
+    {
+      "question": "美的集团2024年度A股每10股派多少？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_ten": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 2,
+          "quote": "每10 股派\n发现金35 元（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每10股派35元（含税）",
+          "amount": "35",
+          "shares": 10,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 2,
+          "quote": "每10 股派\n发现金35 元（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_ten",
+          "label": "每十股现金红利",
+          "value": "35 元/10股（含税）",
+          "amount": "35",
+          "shares": 10,
+          "source_basis": "按公告原单位换算"
+        }
+      ]
+    },
+    {
+      "question": "美的集团2024年度A股现金红利发放日是哪天？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-06-12",
+          "page": 1,
+          "quote": "除息日及现金红利发放日为2025 年6 月12 日",
+          "source_basis": "公告实施日期"
+        }
+      ]
+    },
+    {
+      "question": "格力电器2024年度A股每10股派多少？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_ten": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 1,
+          "quote": "每10 股派发现金股利20.00 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每10股派20.00元（含税）",
+          "amount": "20.00",
+          "shares": 10,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 1,
+          "quote": "每10 股派发现金股利20.00 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_ten",
+          "label": "每十股现金红利",
+          "value": "20 元/10股（含税）",
+          "amount": "20",
+          "shares": 10,
+          "source_basis": "按公告原单位换算"
+        }
+      ]
+    },
+    {
+      "question": "格力电器2024年度A股现金红利发放日是哪天？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-08-29",
+          "page": 2,
+          "quote": "现金红利将于2025 年\n8 月29 日通过股东托管证券公司（或其他托管机构）直接划入其资金账户",
+          "source_basis": "公告实施日期"
+        }
+      ]
+    },
+    {
+      "question": "贵州茅台2024年度A股每10股派多少？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_ten": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 2,
+          "quote": "每股派发现金红利27.673 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每股派27.673元（含税）",
+          "amount": "27.673",
+          "shares": 1,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 2,
+          "quote": "每股派发现金红利27.673 元（含税）",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_ten",
+          "label": "每十股现金红利",
+          "value": "276.73 元/10股（含税）",
+          "amount": "276.73",
+          "shares": 10,
+          "source_basis": "按公告原单位换算"
+        }
+      ]
+    },
+    {
+      "question": "贵州茅台2024年度A股现金红利发放日是哪天？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-06-26",
+          "page": 1,
+          "quote": "股份类别 股权登记日 最后交易日 除权（息）日 现金红利发放日\nＡ股        2025/6/25   －            2025/6/26         2025/6/26",
+          "source_basis": "A股日期表"
+        }
+      ]
+    },
+    {
+      "question": "五粮液2024年度A股每10股派多少？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "gross_cash": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        },
+        "per_ten": {
+          "tax_basis_currency_unit": true,
+          "amount": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "page": 2,
+          "quote": "每10 股派31.69 元人民币现\n金（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "gross_cash",
+          "label": "原表现金红利",
+          "value": "每10股派31.69元（含税）",
+          "amount": "31.69",
+          "shares": 10,
+          "source_basis": "实施公告实际派发"
+        },
+        {
+          "page": 2,
+          "quote": "每10 股派31.69 元人民币现\n金（含税",
+          "currency": "CNY",
+          "tax_basis": "含税",
+          "key": "per_ten",
+          "label": "每十股现金红利",
+          "value": "31.69 元/10股（含税）",
+          "amount": "31.69",
+          "shares": 10,
+          "source_basis": "按公告原单位换算"
+        }
+      ]
+    },
+    {
+      "question": "五粮液2024年度A股现金红利发放日是哪天？",
+      "query_status": "dividend_disclosed",
+      "correct": true,
+      "checks": {
+        "status": true,
+        "source_and_scope": true,
+        "field_set": true,
+        "no_llm_call": true
+      },
+      "field_checks": {
+        "payment_date": {
+          "date": true,
+          "citation_page": true,
+          "citation_support": true
+        }
+      },
+      "actual": [
+        {
+          "key": "payment_date",
+          "label": "现金红利发放日",
+          "value": "2025-07-18",
+          "page": 2,
+          "quote": "现金红利\n将于2025 年7 月18 日通过股东托管证券公司（或其他托管机构）直\n接划入其资金账户",
+          "source_basis": "公告实施日期"
+        }
+      ]
+    }
+  ],
+  "rejection_cases": [
+    {
+      "question": "招商银行2024年度H股分红实施方案是什么？",
+      "status": "insufficient",
+      "correct": true
+    },
+    {
+      "question": "贵州茅台2023年度A股分红实施方案是什么？",
+      "status": "insufficient",
+      "correct": true
+    }
+  ]
+}

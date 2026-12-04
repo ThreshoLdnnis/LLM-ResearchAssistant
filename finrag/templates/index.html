@@ -37,7 +37,12 @@
       {% elif quarter %}
         <a class="shortcut" href="/series/{{quarter.id}}"><span class="tile mint">{{icon('panels-top-left')}}</span><span><strong>核对季度指标</strong><small>{{quarter.company}} · {{quarter.year}} 季报</small></span>{{icon('arrow-up-right')}}</a>
       {% endif %}
-      {% set ann=samples.get('公告') %}{% if ann %}<button class="shortcut" data-prompt="这份公告披露了哪些实施安排？请列出原文依据。" data-doc="{{ann.id}}"><span class="tile sand">{{icon('scan-text')}}</span><span><strong>检索公告原文</strong><small>{{ann.company}} · {{ann.year}} 公告</small></span>{{icon('arrow-up-right')}}</button>{% endif %}
+      {% set notice=samples.get('分红实施公告') %}
+      {% if notice %}
+        <button class="shortcut" type="button" data-prompt="{{notice.company}}{{notice.year}}年度A股分红实施方案是什么？" data-doc="{{notice.id}}"><span class="tile sand">{{icon('scan-text')}}</span><span><strong>查 A 股分红实施</strong><small>{{notice.company}} · {{notice.year}} 年度</small></span>{{icon('arrow-up-right')}}</button>
+      {% else %}
+        {% set ann=samples.get('公告') %}{% if ann %}<button class="shortcut" type="button" data-prompt="这份公告披露了哪些实施安排？请列出原文依据。" data-doc="{{ann.id}}"><span class="tile sand">{{icon('scan-text')}}</span><span><strong>检索公告原文</strong><small>{{ann.company}} · {{ann.year}} 公告</small></span>{{icon('arrow-up-right')}}</button>{% endif %}
+      {% endif %}
       </div></section>{% endif %}
       <section class="home-docs"><div class="section-heading"><h2>研究资料</h2><a href="/library">全部 {{docs|length}} 份 {{icon('chevron-right')}}</a></div>
         {% for d in docs[:3] %}<a class="doc-row" href="/pdf/{{d.id}}" target="_blank" rel="noopener"><span class="glyph">{{icon('file-text')}}</span><span class="doc-copy"><strong>{{d.company or '公司待核'}} · {{d.title}}</strong><small>{{d.type or '类型待核'}} · {{d.pages}} 页</small></span><time>{{d.published or '日期待核'}}</time>{{icon('arrow-up-right')}}</a>

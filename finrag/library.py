@@ -19,9 +19,15 @@ def engine(database=DB, strategy="structure"):
 def query_library(question, mode="bm25", generate=False, allowed=None, k=5, strategy="structure", database=DB):
     from time import perf_counter
     from .answer import ask
+    from .dividends import parse_dividend, dividend_answer
     from .quarterly import parse_quarterly, quarterly_answer
     from .series import annual_yoy
     started = perf_counter()
+    dividend_query = parse_dividend(question)
+    if dividend_query:
+        status, dividend = dividend_answer(dividend_query, documents(database), allowed, database)
+        return dict(status=status, dividend=dividend, claims=[], hits=[], usage=None, api_cost_usd=0,
+                    rejected_claims=0, generation="公告取数", latency_ms=round((perf_counter()-started)*1000, 2))
     quarter_query = parse_quarterly(question)
     if quarter_query:
         status, quarterly = quarterly_answer(quarter_query, documents(database), allowed, database)

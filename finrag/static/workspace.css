@@ -56,3 +56,23 @@ h1,h2,h3,p{margin:0}h1{font:650 clamp(32px,3.45vw,53px)/1.25 var(--serif);letter
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.dividend-fields { margin: 15px 0 0; }
+.dividend-fields > div {
+  display: grid;
+  grid-template-columns: minmax(125px, 0.4fr) minmax(0, 1fr);
+  gap: 5px 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.dividend-fields dt { color: var(--muted); }
+.dividend-fields dd { margin: 0; }
+.dividend-fields strong { font-variant-numeric: tabular-nums; }
+.dividend-fields small, .dividend-fields a { display: inline-block; margin-inline-start: 9px; }
+.dividend-fields small { color: var(--muted); }
+.dividend-fields a, .dividend-fields details { font-size: 13px; }
+.dividend-fields details { margin-top: 4px; }
+.dividend-fields blockquote { margin-bottom: 0; }
+@media (max-width: 540px) {
+  .dividend-fields > div { grid-template-columns: 1fr; }
+}

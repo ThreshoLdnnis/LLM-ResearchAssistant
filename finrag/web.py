@@ -3,6 +3,7 @@ import json
 import pymupdf
 import requests
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, url_for
+from .dividends import is_dividend_notice
 from .library import query_library, records
 from .notebook import list_runs, load_run, save_run
 from .search import MODEL, MODES
@@ -17,6 +18,7 @@ app.json.ensure_ascii=False
 MODE_LABELS = {"bm25":"关键词检索", "vector":"语义检索", "hybrid":"混合检索", "rerank":"混合检索与重排"}
 STATUS_LABELS = {"calculated":"年度同比", "disclosed":"原表文字披露", "evidence":"原文证据", "answered":"模型草稿",
                  "quarter_disclosed":"季度原表数据", "quarter_unavailable":"季度原表未披露",
+                 "dividend_disclosed":"分红实施公告",
                  "insufficient":"证据不足", "invalid_model_output":"模型输出格式异常"}
 app.jinja_env.globals.update(mode_labels=MODE_LABELS, status_labels=STATUS_LABELS)
 
@@ -27,6 +29,8 @@ def view(screen="ask", **state):
     for d in docs:
         if d.get("company") and d.get("year"):
             samples.setdefault(d.get("type"), d)
+            if is_dividend_notice(d):
+                samples.setdefault("分红实施公告", d)
     return render_template("index.html", docs=docs, modes=MODES, screen=screen, samples=samples,
                            companies=len({d["company"] for d in docs if d.get("company")}),
                            dense=(MODEL/"model_quantized.onnx").exists(), **state)

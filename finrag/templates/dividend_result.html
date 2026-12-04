@@ -1,0 +1,27 @@
+{% set d = result.dividend %}
+{% if d.reason %}
+  <p>{{ d.reason }}</p>
+  {% if d.doc %}<p><a href="{{ url_for('pdf', doc=d.doc) }}" target="_blank" rel="noopener">打开实施公告 PDF</a></p>{% endif %}
+{% else %}
+  {% set source = run.sources.get(d.doc) %}
+  <article class="card">
+    <h3>{{ d.company }} · {{ d.scope }}</h3>
+    <p class="meta">所属财年 {{ d.year }}{% if source and source.published %} · 公告披露日 {{ source.published }}{% endif %}</p>
+    <p>{{ d.title }}</p>
+    <dl class="dividend-fields">
+    {% for field in d.fields %}
+      <div>
+        <dt>{{ field.label }}</dt>
+        <dd>
+          <strong>{{ field.value }}</strong>{% if field.source_basis %}<small>{{ field.source_basis }}</small>{% endif %}
+          <a href="{{ url_for('pdf', doc=d.doc) }}#page={{ field.page }}" target="_blank" rel="noopener">PDF 第 {{ field.page }} 页</a>
+          {% if field.heading_page and field.heading_page != field.page %}
+          <a href="{{ url_for('pdf', doc=d.doc) }}#page={{ field.heading_page }}" target="_blank" rel="noopener">表头 · PDF 第 {{ field.heading_page }} 页</a>
+          {% endif %}
+          {% if field.quote %}<details><summary>查看原文</summary><blockquote>{{ field.quote }}</blockquote></details>{% endif %}
+        </dd>
+      </div>
+    {% endfor %}
+    </dl>
+  </article>
+{% endif %}
