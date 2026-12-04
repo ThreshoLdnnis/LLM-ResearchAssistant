@@ -76,3 +76,8 @@ h1,h2,h3,p{margin:0}h1{font:650 clamp(32px,3.45vw,53px)/1.25 var(--serif);letter
 @media (max-width: 540px) {
   .dividend-fields > div { grid-template-columns: 1fr; }
 }
+
+.management-citations { margin-top: 14px; }
+.management-citations .excerpt:last-child { margin-bottom: 0; }
+.management-citations summary small { color: var(--muted); margin-inline-start: 6px; }
+.management-citation-pages { display: flex; flex-wrap: wrap; gap: 4px 14px; }

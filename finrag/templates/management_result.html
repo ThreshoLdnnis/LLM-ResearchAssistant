@@ -1,0 +1,33 @@
+{% set disclosure = result.management %}
+{% if disclosure.reason %}
+  <p>{{ disclosure.reason }}</p>
+  {% if disclosure.doc %}<p><a href="{{ url_for('pdf', doc=disclosure.doc) }}" target="_blank" rel="noopener">打开报告 PDF</a></p>{% endif %}
+{% else %}
+  <article class="card">
+    <h3>{{ disclosure.company }} · {{ disclosure.label }}</h3>
+    <p class="meta">{{ disclosure.title }} · {{ disclosure.quotes|length }} 段披露</p>
+    {% if disclosure.period_label %}<p class="meta">披露期间 {{ disclosure.period_label }}</p>{% elif disclosure.year %}<p class="meta">报告年度 {{ disclosure.year }}</p>{% endif %}
+    <div class="management-citations">
+    {% for citation in disclosure.quotes %}
+      <details class="excerpt"{% if loop.first %} open{% endif %}>
+        <summary>{{ citation.heading or '公司披露原文' }} <small>PDF 第 {{ citation.page }} 页</small></summary>
+        <blockquote>{{ citation.quote }}</blockquote>
+        {% if citation.direction_quote and citation.direction_quote != citation.quote %}
+          <p class="meta">变动方向依据{% if citation.direction_page %} · PDF 第 {{ citation.direction_page }} 页{% endif %}</p>
+          <blockquote>{{ citation.direction_quote }}</blockquote>
+        {% endif %}
+        {% set pdf_url = url_for('pdf', doc=disclosure.doc) %}
+        <div class="management-citation-pages">
+          <a href="{{ pdf_url }}#page={{ citation.page }}" target="_blank" rel="noopener">{{ '原文及变动方向' if citation.direction_page == citation.page else '原文' }} · PDF 第 {{ citation.page }} 页</a>
+          {% if citation.heading_page and citation.heading_page != citation.page %}
+            <a href="{{ pdf_url }}#page={{ citation.heading_page }}" target="_blank" rel="noopener">{{ '章节标题及变动方向' if citation.heading_page == citation.direction_page else '章节标题' }} · PDF 第 {{ citation.heading_page }} 页</a>
+          {% endif %}
+          {% if citation.direction_page and citation.direction_page not in (citation.page, citation.heading_page) %}
+            <a href="{{ pdf_url }}#page={{ citation.direction_page }}" target="_blank" rel="noopener">变动方向 · PDF 第 {{ citation.direction_page }} 页</a>
+          {% endif %}
+        </div>
+      </details>
+    {% endfor %}
+    </div>
+  </article>
+{% endif %}

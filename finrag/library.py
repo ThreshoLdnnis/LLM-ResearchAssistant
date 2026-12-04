@@ -20,6 +20,7 @@ def query_library(question, mode="bm25", generate=False, allowed=None, k=5, stra
     from time import perf_counter
     from .answer import ask
     from .dividends import parse_dividend, dividend_answer
+    from .management import parse_management, management_answer
     from .quarterly import parse_quarterly, quarterly_answer
     from .series import annual_yoy
     started = perf_counter()
@@ -33,6 +34,11 @@ def query_library(question, mode="bm25", generate=False, allowed=None, k=5, stra
         status, quarterly = quarterly_answer(quarter_query, documents(database), allowed, database)
         return dict(status=status, quarterly=quarterly, claims=[], hits=[], usage=None, api_cost_usd=0,
                     rejected_claims=0, generation="原表取数", latency_ms=round((perf_counter()-started)*1000, 2))
+    management_query = parse_management(question)
+    if management_query:
+        status, management = management_answer(management_query, documents(database), allowed, database, k)
+        return dict(status=status, management=management, claims=[], hits=[], usage=None, api_cost_usd=0,
+                    rejected_claims=0, generation="报告原文", latency_ms=round((perf_counter()-started)*1000, 2))
     if any(term in question for term in ("同比", "去年", "上年", "上一年")):
         calculation = annual_yoy(question, documents(database), allowed, database)
         if calculation is not None:

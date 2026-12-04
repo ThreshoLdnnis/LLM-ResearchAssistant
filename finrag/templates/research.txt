@@ -3,7 +3,7 @@
 {{ run.created }} · {{ status_labels[r.status] }}
 
 资料范围　{% if run.selected and run.sources.get(run.selected) %}{{run.sources[run.selected].company}} · {{run.sources[run.selected].title}}{% else %}查询时的全部 {{run.library_count}} 份文档{% endif %}
-处理方式　{% if r.calculation %}同口径年度同比计算{% elif r.quarterly %}读取季度表格的金额与同比披露{% elif r.dividend %}按所属财年和股份类别读取年度分红实施公告{% else %}{{mode_labels.get(run.mode,run.mode)}}{% endif %}
+处理方式　{% if r.calculation %}同口径年度同比计算{% elif r.quarterly %}读取季度表格的金额与同比披露{% elif r.dividend %}按所属财年和股份类别读取年度分红实施公告{% elif r.management %}定位定期报告中的公司披露{% else %}{{mode_labels.get(run.mode,run.mode)}}{% endif %}
 生成模式　{{r.generation}}
 {% if r.calculation %}{% set c=r.calculation %}{% if c.reason %}
 未能计算　{{c.reason}}
@@ -43,6 +43,23 @@
 {% if field.heading_page and field.heading_page != field.page %}表头　{{url_for('pdf',doc=d.doc,_external=True)}}#page={{field.heading_page}}
 {% endif %}{% if field.quote %}原文　{{field.quote}}
 {% endif %}{% endfor %}{% endif %}{% endif %}
+{% if r.management %}{% set disclosure=r.management %}
+{% if disclosure.reason %}证据不足　{{disclosure.reason}}
+{% if disclosure.doc %}报告　{{url_for('pdf',doc=disclosure.doc,_external=True)}}
+{% endif %}{% else %}公司披露　{{disclosure.company}} · {{disclosure.label}}
+报告　{{disclosure.title}}
+{% if disclosure.period_label %}披露期间　{{disclosure.period_label}}
+{% elif disclosure.year %}报告年度　{{disclosure.year}}
+{% endif %}{% for citation in disclosure.quotes %}
+{% set pdf_url=url_for('pdf',doc=disclosure.doc,_external=True) %}
+{% if citation.heading %}章节　{{citation.heading}}
+{% endif %}原文　{{citation.quote}}
+PDF 第 {{citation.page}} 页　{{pdf_url}}#page={{citation.page}}
+{% if citation.heading_page %}章节标题　PDF 第 {{citation.heading_page}} 页{% if citation.heading_page != citation.page %}　{{pdf_url}}#page={{citation.heading_page}}{% endif %}
+{% endif %}{% if citation.direction_quote and citation.direction_quote != citation.quote %}变动方向依据　{{citation.direction_quote}}
+{% endif %}{% if citation.direction_page %}变动方向来源　PDF 第 {{citation.direction_page}} 页{% if citation.direction_page not in (citation.page, citation.heading_page) %}　{{pdf_url}}#page={{citation.direction_page}}{% endif %}
+{% endif %}
+{% endfor %}{% endif %}{% endif %}
 {% if r.claims %}模型草稿
 {% for c in r.claims %}{{c.answer}}
 引文　{{c.quote}}

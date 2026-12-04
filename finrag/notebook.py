@@ -8,7 +8,8 @@ from .store import DB, connection
 
 def save_run(question, result, selected, mode, generate, docs, database=DB):
     source_ids = {r["doc"] for r in result["hits"] + result["claims"]}
-    calc = result.get("calculation") or result.get("quarterly") or result.get("dividend") or {}
+    calc = (result.get("calculation") or result.get("quarterly") or result.get("dividend")
+            or result.get("management") or {})
     if calc.get("doc"):
         source_ids.add(calc["doc"])
     if selected:

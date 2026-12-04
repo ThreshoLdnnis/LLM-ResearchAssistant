@@ -1,0 +1,518 @@
+[
+  {
+    "id": "maotai-revenue",
+    "company": "贵州茅台",
+    "year": 2024,
+    "report": "年报",
+    "intent": "cause",
+    "question": "贵州茅台2024年营业收入上升的原因是什么？",
+    "source": {
+      "title": "贵州茅台2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      5,
+      8
+    ],
+    "adjudication": "年报逐项说明营业收入变动的原因，两点同时出现。",
+    "support": [
+      {
+        "page": 8,
+        "contains": [
+          "本期销量增加",
+          "茅台酒主要产品销售价格调整"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maotai-cash",
+    "company": "贵州茅台",
+    "year": 2024,
+    "report": "年报",
+    "intent": "cause",
+    "question": "贵州茅台2024年经营现金流净额上升的原因是什么？",
+    "source": {
+      "title": "贵州茅台2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      5,
+      9
+    ],
+    "adjudication": "销售收现和财务子公司资金归集是年报披露的两项解释。",
+    "support": [
+      {
+        "page": 9,
+        "contains": [
+          "销售商品收到的现金增加",
+          "归集集团公司其他成员单位资金较上期增加"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gree-cash-fy",
+    "company": "格力电器",
+    "year": 2024,
+    "report": "年报",
+    "intent": "cause",
+    "question": "格力电器2024年经营现金流净额下降的原因是什么？",
+    "source": {
+      "title": "2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223330631.PDF",
+      "sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      35
+    ],
+    "adjudication": "年报第35页同时披露−47.93%和原因。",
+    "support": [
+      {
+        "page": 35,
+        "contains": [
+          "渠道模式及市场变化"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cmb-cash-q3",
+    "company": "招商银行",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "招商银行2024年前三季度累计经营现金流净额上升的原因是什么？",
+    "source": {
+      "title": "2024年第三季度报告（A股）",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556764.PDF",
+      "sha256": "8403202b28ac3d4e8039bea167996776115bb8a41bdf98ef2291c83d3a149840"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      3
+    ],
+    "adjudication": "三季报的重要数据脚注明确写出 1–9 月、增长 435.40% 和两个原因。",
+    "support": [
+      {
+        "page": 3,
+        "contains": [
+          "客户存款同比多增",
+          "贷款同比少增"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gree-cash-q3",
+    "company": "格力电器",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "格力电器2024年前三季度累计经营现金流净额下降的原因是什么？",
+    "source": {
+      "title": "2024年三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221573963.PDF",
+      "sha256": "5324288607e6c3d0654484dcd11991b2990dd9ea6d2ed2182462ee209976d600"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      2,
+      3
+    ],
+    "adjudication": "三季报表格明示累计下降67.89%，原因是销售商品、提供劳务收到的现金下降。",
+    "support": [
+      {
+        "page": 3,
+        "contains": [
+          "销售商品、提供劳务",
+          "收到的现金下降所致"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midea-cash-q3",
+    "company": "美的集团",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "美的集团2024年前三季度累计经营现金流净额上升的原因是什么？",
+    "source": {
+      "title": "2024年三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221570980.PDF",
+      "sha256": "684d66248c30b0d9f2ab1bdf3f85338ef48b6ede0b6ff0725b405ed82a32c51f"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      2,
+      4
+    ],
+    "adjudication": "三季报表格明示累计增长34.56%，原因为销售商品、提供劳务收到的现金增加。",
+    "support": [
+      {
+        "page": 4,
+        "contains": [
+          "销售商品、提供劳务收到的现金",
+          "增加所致"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wuliangye-cash-q3",
+    "company": "五粮液",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "五粮液2024年前三季度累计经营现金流净额上升的原因是什么？",
+    "source": {
+      "title": "2024年三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221573332.PDF",
+      "sha256": "010c025c30ed80af154436ddd317909896215353459375931b30458642674cea"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      1,
+      2
+    ],
+    "adjudication": "三季报表格明示累计增加33.08%，由营业收入增加和销售旺季银行承兑汇票到期收现带动。",
+    "support": [
+      {
+        "page": 2,
+        "contains": [
+          "营业收入增加",
+          "银行承兑汇票已悉数到期收现",
+          "经营活动产生的现金流入"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maotai-risk",
+    "company": "贵州茅台",
+    "year": 2024,
+    "report": "年报",
+    "intent": "risk",
+    "question": "贵州茅台2024年报披露了哪些经营风险？",
+    "source": {
+      "title": "贵州茅台2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      2,
+      22
+    ],
+    "adjudication": "年报该小节完整列出四项风险，首页风险提示只指向章节。",
+    "support": [
+      {
+        "page": 22,
+        "contains": [
+          "宏观经济风险",
+          "安全风险",
+          "舆情风险",
+          "环境保护风险"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wuliangye-risk",
+    "company": "五粮液",
+    "year": 2024,
+    "report": "年报",
+    "intent": "risk",
+    "question": "五粮液2024年报披露了哪些经营风险？",
+    "source": {
+      "title": "2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223311527.PDF",
+      "sha256": "b737191a758994a35e9442d46847de771fe48b758feb9a7f35601def922435e7"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      2,
+      21
+    ],
+    "adjudication": "年报该小节完整列出三项风险。",
+    "support": [
+      {
+        "page": 21,
+        "contains": [
+          "内外部环境不确定性风险",
+          "消费需求持续低迷、恢复不及预期",
+          "行业竞争加剧"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gree-risk",
+    "company": "格力电器",
+    "year": 2024,
+    "report": "年报",
+    "intent": "risk",
+    "question": "格力电器2024年报披露了哪些经营风险？",
+    "source": {
+      "title": "2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223330631.PDF",
+      "sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      44,
+      45
+    ],
+    "adjudication": "年报未来发展风险章节列五类，最后一项在下一页。",
+    "support": [
+      {
+        "page": 44,
+        "contains": [
+          "宏观经济波动的风险",
+          "生产要素价格波动风险",
+          "市场竞争加剧风险",
+          "海外市场风险"
+        ]
+      },
+      {
+        "page": 45,
+        "contains": [
+          "汇率波动风险"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "midea-risk",
+    "company": "美的集团",
+    "year": 2024,
+    "report": "年报",
+    "intent": "risk",
+    "question": "美的集团2024年报披露了哪些经营风险？",
+    "source": {
+      "title": "2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222951181.PDF",
+      "sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      57,
+      64,
+      65
+    ],
+    "adjudication": "年报列出五类经营风险，宏观经济在上页，本页金融工具风险说明不属于这组。",
+    "support": [
+      {
+        "page": 64,
+        "contains": [
+          "宏观经济波动风险"
+        ]
+      },
+      {
+        "page": 65,
+        "contains": [
+          "生产要素价格波动风险",
+          "全球资产配置与海外市场拓展风险",
+          "汇率波动造成的汇兑损失风险",
+          "贸易摩擦和关税壁垒带来市场风险"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cmb-risk",
+    "company": "招商银行",
+    "year": 2024,
+    "report": "年报",
+    "intent": "risk",
+    "question": "招商银行2024年报披露了哪些经营风险？",
+    "source": {
+      "title": "招商银行股份有限公司2024年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-03-26/1222895154.PDF",
+      "sha256": "44a8759c94e1ba92f1d96897ca3778592d9a7eb33b53420c19268f0b140d81c3"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      3,
+      65,
+      66
+    ],
+    "adjudication": "风险管理章节的两处明确证据为信用风险及市场风险中的利率、汇率风险。全章还披露其他风险。",
+    "support": [
+      {
+        "page": 65,
+        "contains": [
+          "信用风险管理"
+        ]
+      },
+      {
+        "page": 66,
+        "contains": [
+          "利率风险和汇率风险是本公司所面临的主要市场风险"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cib-risk",
+    "company": "兴业银行",
+    "year": 2024,
+    "report": "年报",
+    "intent": "risk",
+    "question": "兴业银行2024年报披露了哪些经营风险？",
+    "source": {
+      "title": "兴业银行2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222927176.PDF",
+      "sha256": "b7784a8dd0b6b2798683c9db9ea5cb129eabd30f0352f0cce080bb8d06fc17b8"
+    },
+    "expected": "management_evidence",
+    "review_pages": [
+      2,
+      121,
+      122
+    ],
+    "adjudication": "风险管理章节的明确证据为信用、流动性及市场风险中的利率、汇率风险。全章还披露其他风险。",
+    "support": [
+      {
+        "page": 121,
+        "contains": [
+          "信用风险管理",
+          "流动性风险管理"
+        ]
+      },
+      {
+        "page": 122,
+        "contains": [
+          "交易账簿利率风险和汇率风险",
+          "主要市场风险"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maotai-direction",
+    "company": "贵州茅台",
+    "year": 2024,
+    "report": "年报",
+    "intent": "cause",
+    "question": "贵州茅台2024年营业收入下降的原因是什么？",
+    "source": {
+      "title": "贵州茅台2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30"
+    },
+    "expected": "insufficient",
+    "review_pages": [
+      5,
+      8
+    ],
+    "adjudication": "同一份年报第5页报营业收入增长15.71%，第8页归因为销量增加及产品价格调整，不能解答相反走势。",
+    "support": []
+  },
+  {
+    "id": "gree-direction",
+    "company": "格力电器",
+    "year": 2024,
+    "report": "年报",
+    "intent": "cause",
+    "question": "格力电器2024年经营现金流净额上升的原因是什么？",
+    "source": {
+      "title": "2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223330631.PDF",
+      "sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+    },
+    "expected": "insufficient",
+    "review_pages": [
+      35
+    ],
+    "adjudication": "同一份年报第35页报经营现金流下降47.93%，所述原因不能用来回答相反走势。",
+    "support": []
+  },
+  {
+    "id": "midea-q3-direction",
+    "company": "美的集团",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "美的集团2024年前三季度累计经营现金流净额下降的原因是什么？",
+    "source": {
+      "title": "2024年三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221570980.PDF",
+      "sha256": "684d66248c30b0d9f2ab1bdf3f85338ef48b6ede0b6ff0725b405ed82a32c51f"
+    },
+    "expected": "insufficient",
+    "review_pages": [
+      2,
+      4
+    ],
+    "adjudication": "三季报第2和第4页披露累计经营现金流增加34.56%，所述原因不能用来回答相反走势。",
+    "support": []
+  },
+  {
+    "id": "maotai-q3-no-cause",
+    "company": "贵州茅台",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "贵州茅台2024年前三季度累计经营现金流净额下降的原因是什么？",
+    "source": {
+      "title": "贵州茅台2024年第三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-26/1221523519.PDF",
+      "sha256": "ebeccbbe12b5b1a9dfa5ada16c956cba6fa30a6fb917f95856da16c1a719ce98"
+    },
+    "expected": "insufficient",
+    "review_pages": [
+      2,
+      3
+    ],
+    "adjudication": "三季报第2页只列累计降幅−11.16%，第3页对指标变动情况及原因标不适用。年报中的全年归因不能移作前三季度解释。",
+    "support": []
+  },
+  {
+    "id": "gree-wrong-period",
+    "company": "格力电器",
+    "year": 2024,
+    "report": "季报",
+    "intent": "cause",
+    "question": "格力电器2024年前三季度累计经营现金流净额下降的原因是什么？",
+    "source": {
+      "title": "2024年三季度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-31/1221573963.PDF",
+      "sha256": "5324288607e6c3d0654484dcd11991b2990dd9ea6d2ed2182462ee209976d600"
+    },
+    "expected": "insufficient",
+    "review_pages": [
+      3
+    ],
+    "adjudication": "指定的同公司年报也披露现金流下降，但只支持全年，选定范围内缺少目标期间。",
+    "support": [],
+    "allowed_sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+  },
+  {
+    "id": "maotai-wrong-company",
+    "company": "贵州茅台",
+    "year": 2024,
+    "report": "年报",
+    "intent": "cause",
+    "question": "贵州茅台2024年营业收入上升的原因是什么？",
+    "source": {
+      "title": "贵州茅台2024年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30"
+    },
+    "expected": "insufficient",
+    "review_pages": [
+      5,
+      8
+    ],
+    "adjudication": "指定范围是格力电器年报，不能用其他公司的披露支持。",
+    "support": [],
+    "allowed_sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+  }
+]
