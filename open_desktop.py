@@ -4,7 +4,7 @@ import os
 
 from werkzeug.serving import make_server
 
-from finrag.web import app
+from finrag.web import app, NEWS_STREAM
 
 
 HOST = "127.0.0.1"
@@ -29,15 +29,24 @@ def workbench_is_running():
         conn.close()
 
 
+def serve_desktop(open_browser=False):
+    with make_server(HOST, PORT, app, threaded=True) as server:
+        print(f"Local research workbench: {URL}", flush=True)
+        print("Keep this window open. Press Ctrl+C to stop.", flush=True)
+        NEWS_STREAM.start()
+        try:
+            if open_browser:
+                os.startfile(URL)
+            server.serve_forever()
+        finally:
+            NEWS_STREAM.stop()
+
+
 def main():
     if workbench_is_running():
         os.startfile(URL)
         return
-    with make_server(HOST, PORT, app, threaded=True) as server:
-        print(f"Local research workbench: {URL}", flush=True)
-        print("Keep this window open. Press Ctrl+C to stop.", flush=True)
-        os.startfile(URL)
-        server.serve_forever()
+    serve_desktop(open_browser=True)
 
 
 if __name__ == "__main__":

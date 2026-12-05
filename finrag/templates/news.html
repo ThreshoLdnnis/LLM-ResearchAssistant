@@ -1,6 +1,6 @@
-<div class="page-heading"><div><h1>热点新闻</h1><p>按主题和时间查看公开报道。</p></div></div>
+<div class="page-heading"><div><a class="back" href="/news">返回实时新闻</a><h1>新闻查询</h1><p>按主题和时间查看公开报道。</p></div></div>
 
-<form class="card news-form" method="post" action="/news">
+<form class="card news-form" method="post" action="/news/search">
   <div class="news-fields">
     <label for="news-topic">主题 <small>选填</small>
       <input id="news-topic" name="topic" maxlength="120" type="search" value="{{ topic or '' }}" placeholder="公司、行业或关键词">

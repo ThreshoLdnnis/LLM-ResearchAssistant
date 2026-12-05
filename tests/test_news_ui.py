@@ -7,14 +7,14 @@ from finrag.web import app
 
 class NewsPageTests(unittest.TestCase):
     def render(self, **state):
-        context = dict(screen="news", docs=[], samples={}, news=None, topic="", hours=72, generate=False)
+        context = dict(screen="news_search", docs=[], samples={}, news=None, topic="", hours=72, generate=False)
         return render_template("index.html", **(context | state))
 
     def test_sidebar_and_form_work_without_retrieved_news(self):
-        with app.test_request_context("/news"):
+        with app.test_request_context("/news/search"):
             html = self.render()
         self.assertIn('href="/news" aria-current="page">', html)
-        self.assertIn('method="post" action="/news"', html)
+        self.assertIn('method="post" action="/news/search"', html)
         self.assertIn('value="72" selected', html)
         self.assertIn('name="generate" type="checkbox"', html)
         self.assertNotIn('id="news-results-heading"', html)
@@ -50,3 +50,24 @@ class NewsPageTests(unittest.TestCase):
             empty = self.render(news=dict(status="empty", items=[], sources=["来源甲"], summary=[]))
         self.assertIn("本次查询未能取得资讯源。", unavailable)
         self.assertIn("所选时间范围内没有匹配的报道。", empty)
+
+    def test_live_screen_renders_newest_first_and_retains_manual_search(self):
+        live = dict(
+            status="ok", cursor=6, last_fetch="2026-12-05T10:01:00+00:00", sources_failed=[],
+            items=[
+                dict(seq=4, title="旧消息", source="来源甲", url="javascript:alert(1)"),
+                dict(seq=6, title="新消息", source="来源乙", url="https://example.org/news",
+                     published="2026-12-05T10:00:00+00:00", summary="报道摘编", summary_kind="deepseek"),
+            ],
+        )
+        with app.test_request_context("/news"):
+            html = self.render(screen="news", live=live)
+        self.assertIn('data-poll-url="/api/news/live" data-cursor="6"', html)
+        self.assertIn('href="/news/search"', html)
+        self.assertIn('href="/settings/deepseek"', html)
+        self.assertIn('src="/static/news_stream.js"', html)
+        self.assertLess(html.index('data-seq="6"'), html.index('data-seq="4"'))
+        self.assertIn("报道摘编", html)
+        self.assertIn("DeepSeek 摘要", html)
+        self.assertIn('href="https://example.org/news"', html)
+        self.assertNotIn('href="javascript:', html)

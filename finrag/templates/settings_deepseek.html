@@ -1,0 +1,14 @@
+<div class="page-heading"><div><h1>DeepSeek API</h1><p>配置实时新闻的中文摘要与投研问答所用模型。</p></div></div>
+
+<form class="card news-form" method="post" action="{{ url_for('deepseek_settings') }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p class="meta">{% if provider_ready %}已配置 · {{ provider_model }}{% else %}尚未配置 DeepSeek{% endif %}</p>
+  <label for="deepseek-key">API 密钥
+    <input id="deepseek-key" name="key" type="password" autocomplete="off" maxlength="256" required>
+  </label>
+  <div class="news-form-actions">
+    <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">管理 DeepSeek API 密钥</a>
+    <button type="submit" class="primary">验证并保存</button>
+  </div>
+  <p class="meta">密钥保存在工作台本机。接通后，实时新闻每轮最多为 6 条新报道调用模型，其余仍显示发布方要点。</p>
+</form>

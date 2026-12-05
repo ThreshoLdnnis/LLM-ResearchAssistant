@@ -1,11 +1,14 @@
 from io import BytesIO
 import json
+from secrets import compare_digest, token_urlsafe
 import pymupdf
 import requests
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, url_for
 from .dividends import is_dividend_notice
 from .library import query_library, records
 from .news import news_digest
+from .news_stream import NewsStream
+from .provider import resolve_provider, save_deepseek_key
 from .notebook import list_runs, load_run, save_run
 from .search import MODEL, MODES
 from .store import connection, documents, ingest
@@ -14,6 +17,8 @@ app=Flask(__name__)
 app.config["PLATFORM_NAME"] = "杀猪台"
 app.config["MAX_CONTENT_LENGTH"]=64*1024*1024
 app.json.ensure_ascii=False
+NEWS_STREAM = NewsStream()
+DEEPSEEK_FORM_TOKEN = token_urlsafe(32)
 
 
 MODE_LABELS = {"bm25":"关键词检索", "vector":"语义检索", "hybrid":"混合检索", "rerank":"混合检索与重排"}
@@ -48,18 +53,79 @@ def library_view():
     return view("library")
 
 
-@app.route("/news", methods=["GET", "POST"])
+@app.get("/news")
 def news_view():
+    return view("news", live=NEWS_STREAM.snapshot(limit=30))
+
+
+@app.get("/api/news/live")
+def news_live():
+    cursor = request.args.get("after")
+    try:
+        if cursor is not None and (len(cursor) > 18 or not cursor.isascii() or not cursor.isdecimal()):
+            raise ValueError
+        limit = int(request.args.get("limit", "30"))
+        if not 1 <= limit <= 100:
+            raise ValueError
+        result = NEWS_STREAM.snapshot(after=int(cursor) if cursor is not None else None, limit=limit)
+    except ValueError:
+        return jsonify(error="新闻游标或每页条数无效。"), 400
+    response = jsonify(result)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.route("/news/search", methods=["GET", "POST"])
+@app.post("/news")
+def news_search():
     if request.method == "GET":
-        return view("news", news=None, topic="", hours=72, generate=False)
+        return view("news_search", news=None, topic="", hours=72, generate=False)
     topic = request.form.get("topic", "").strip()
     generate = request.form.get("generate") == "on"
     try:
         hours = int(request.form.get("hours", "72"))
         news = news_digest(topic, hours, generate=generate)
     except ValueError as exc:
-        return view("news", news=None, topic=topic[:120], hours=72, generate=generate, error=str(exc)), 400
-    return view("news", news=news, topic=topic, hours=hours, generate=generate)
+        return view("news_search", news=None, topic=topic[:120], hours=72, generate=generate, error=str(exc)), 400
+    return view("news_search", news=news, topic=topic, hours=hours, generate=generate)
+
+
+@app.route("/settings/deepseek", methods=["GET", "POST"])
+def deepseek_settings():
+    if request.host.split(":", 1)[0] not in {"127.0.0.1", "localhost"}:
+        abort(403)
+    message = None
+    error = None
+    status = 200
+    if request.method == "POST":
+        token = request.form.get("csrf", "")
+        if not token.isascii() or not compare_digest(token, DEEPSEEK_FORM_TOKEN):
+            abort(403)
+        key = request.form.get("key", "").strip()
+        if not key.startswith("sk-") or len(key) > 256 or any(c.isspace() for c in key):
+            error, status = "请填写 DeepSeek 平台签发的 API 密钥。", 400
+        else:
+            try:
+                check = requests.get("https://api.deepseek.com/models", headers={"Authorization": "Bearer " + key},
+                                     timeout=(5, 10), allow_redirects=False)
+                if check.status_code == 200 and isinstance(check.json().get("data"), list):
+                    save_deepseek_key(key)
+                    message = "DeepSeek 密钥已验证并保存在本机。"
+                elif check.status_code in {401, 403}:
+                    error, status = "DeepSeek 未接受该密钥。请核对 API 平台中的密钥状态。", 400
+                else:
+                    error, status = "DeepSeek 暂未返回可验证的模型列表。", 502
+            except (requests.RequestException, ValueError, AttributeError, OSError):
+                error, status = "暂未能验证或保存密钥。", 502
+    try:
+        provider = resolve_provider()
+    except ValueError:
+        provider = None
+    response = app.make_response((view("deepseek", provider_ready=provider and provider.kind == "deepseek" and bool(provider.api_key),
+                                       provider_model=provider.model if provider else None, csrf=DEEPSEEK_FORM_TOKEN,
+                                       message=message, error=error), status))
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.get("/import")

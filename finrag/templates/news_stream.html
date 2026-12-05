@@ -1,0 +1,46 @@
+{% macro live_card(item) -%}
+  <article class="card news-article"{% if item %} data-seq="{{ item.seq }}" data-news-id="{{ item.id or '' }}"{% endif %}>
+    <p class="meta"><span data-live-source>{{ item.source or '' }}</span><time data-live-published{% if item.published %} datetime="{{ item.published }}"{% else %} hidden{% endif %}>{{ (item.published|replace('T', ' ')|replace('+00:00', '')|replace('Z', '') ~ ' UTC') if item.published else '' }}</time></p>
+    <h3>
+      {% if not item or (item.url and item.url.startswith('https://')) %}
+        <a data-live-link{% if item %} href="{{ item.url }}"{% endif %} target="_blank" rel="noopener noreferrer">{{ item.title or '' }}</a>
+      {% else %}{{ item.title }}{% endif %}
+    </h3>
+    {% set summary = item.summary or item.description or '' %}
+    <p data-live-summary-row{% if not summary or summary == item.title %} hidden{% endif %}>
+      <small class="live-news-summary-kind" data-live-summary-kind>{{ 'DeepSeek 摘要' if item.summary_kind == 'deepseek' else '报道要点' }}</small>
+      <span data-live-summary>{{ summary }}</span>
+    </p>
+  </article>
+{%- endmacro %}
+
+{% set snapshot = live or {} %}
+{% set initial_items = snapshot['items']|default([], true) %}
+<section id="live-news" data-poll-url="/api/news/live" data-cursor="{{ snapshot.cursor|default(0, true) }}" aria-labelledby="live-news-heading">
+  <div class="page-heading">
+    <div><h1 id="live-news-heading">实时新闻</h1><p>公开报道持续更新，最新入列的新闻显示在上方。</p></div>
+    <div class="live-news-tools">
+      <a class="secondary" href="/news/search">{{ icon('search') }} 按主题查询</a>
+      <a class="text-link" href="/settings/deepseek">配置 DeepSeek</a>
+    </div>
+  </div>
+  <div class="live-news-toolbar">
+    <p class="meta live-news-status" role="status" data-state="{{ snapshot.status|default('waiting', true) }}">
+      <span class="dot" aria-hidden="true"></span><span id="live-news-status-text">{{ {'ok':'持续更新中','partial':'部分资讯源暂未取回','fetching':'正在取回报道','error':'资讯源暂不可用','idle':'准备连接'}.get(snapshot.status, '准备连接') }}</span>
+    </p>
+    <p class="meta">最近取回 <time id="live-news-last-fetch"{% if snapshot.last_fetch %} datetime="{{ snapshot.last_fetch }}"{% endif %}>{% if snapshot.last_fetch %}{{ snapshot.last_fetch|replace('T', ' ')|replace('+00:00', '')|replace('Z', '') }} UTC{% else %}—{% endif %}</time></p>
+  </div>
+  {% set failures = snapshot.sources_failed|default([], true) %}
+  <details class="audit live-news-failures" id="live-news-failures"{% if not failures %} hidden{% endif %}>
+    <summary>查看资讯源状态</summary>
+    <ul>{% for failure in failures %}<li>{{ failure.source }} · {{ failure.error }}</li>{% endfor %}</ul>
+  </details>
+  <p class="notice" id="live-news-gap" role="status" hidden>已重新衔接最新报道。间隔内的部分报道可能已过期。</p>
+  <p class="empty" id="live-news-empty"{% if initial_items %} hidden{% endif %}>等待取回第一条报道。</p>
+  <div class="live-news-list" id="live-news-list">
+    {% for item in initial_items|sort(attribute='seq', reverse=true) %}{{ live_card(item) }}{% endfor %}
+  </div>
+  <noscript><p class="notice">启用 JavaScript 后可在此页面查看自动更新的报道。</p></noscript>
+  <template id="live-news-card">{{ live_card({}) }}</template>
+</section>
+<script defer src="{{ url_for('static', filename='news_stream.js') }}"></script>

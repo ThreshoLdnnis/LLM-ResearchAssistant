@@ -3,13 +3,13 @@
 from dataclasses import dataclass
 from decimal import Decimal
 import json
-import os
 import re
 from unicodedata import normalize
 
 import requests
 
 from finrag.dividends import is_dividend_notice
+from finrag.provider import resolve_provider
 from finrag.store import DB, LOCAL, documents, pages
 from scripts.import_collection import collection
 
@@ -139,18 +139,15 @@ def offline_plan(session, question):
 
 
 def model_plan(session, question, rules):
-    endpoint = os.getenv("FINRAG_BASE_URL", "http://127.0.0.1:8080/v1").rstrip("/")
-    model = os.getenv("FINRAG_MODEL", "local")
-    key = os.getenv("FINRAG_API_KEY")
-    headers = {"Authorization": "Bearer " + key} if key else {}
+    provider = resolve_provider()
     policy = json.dumps(rules, ensure_ascii=False)
     messages = [{"role": "system", "content": f"{MODEL_NOTE}\n适用规则\n{policy}"},
                 {"role": "user", "content": question}]
     for _ in range(MAX_CALLS + 1):
         response = requests.post(
-            endpoint + "/chat/completions", headers=headers, timeout=(8, 120),
-            json={"model": model, "messages": messages, "tools": TOOL_SPECS,
-                  "tool_choice": "auto", "temperature": 0, "max_tokens": 600},
+            provider.chat_url, **provider.request_options, timeout=(8, 120),
+            json={"model": provider.model, "messages": messages, "tools": TOOL_SPECS,
+                  "tool_choice": "auto", "temperature": 0, "max_tokens": 600, **provider.payload_options()},
         )
         response.raise_for_status()
         message = response.json()["choices"][0]["message"]

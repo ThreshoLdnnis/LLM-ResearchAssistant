@@ -5,13 +5,13 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from hashlib import sha256
 import json
-import os
 import re
 from unicodedata import normalize
 
 import requests
 
 from .news_sources import fetch_news
+from .provider import resolve_provider
 
 
 TOPICS = {
@@ -127,15 +127,13 @@ def extractive_summary(items, coverage):
 
 
 def model_summary(items, topic):
-    endpoint = os.getenv("FINRAG_BASE_URL", "http://127.0.0.1:8080/v1").rstrip("/")
-    token = os.getenv("FINRAG_API_KEY")
-    headers = {"Authorization": "Bearer " + token} if token else {}
+    provider = resolve_provider()
     evidence = {row["id"]: row for row in items}
     prompt = json.dumps({"topic": topic, "items": items}, ensure_ascii=False)
     response = requests.post(
-        endpoint + "/chat/completions", headers=headers, timeout=(5, 40),
-        json={"model": os.getenv("FINRAG_MODEL", "local"), "temperature": 0, "max_tokens": 650,
-              "response_format": {"type": "json_object"},
+        provider.chat_url, **provider.request_options, timeout=(5, 40),
+        json={"model": provider.model, "temperature": 0, "max_tokens": 650,
+              **provider.payload_options(json_object=True),
               "messages": [{"role": "system", "content": NEWS_SYSTEM}, {"role": "user", "content": prompt}]},
     )
     response.raise_for_status()

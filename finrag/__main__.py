@@ -57,8 +57,12 @@ def main():
         else:
             emit(rows)
     elif args.cmd=="serve":
-        from .web import app
-        app.run(host="127.0.0.1",port=args.port,threaded=False)
+        from .web import app, NEWS_STREAM
+        NEWS_STREAM.start()
+        try:
+            app.run(host="127.0.0.1", port=args.port, threaded=True, use_reloader=False)
+        finally:
+            NEWS_STREAM.stop()
 
 
 if __name__=="__main__":
