@@ -1,10 +1,22 @@
 {{ config.PLATFORM_NAME }} · 研究记录
 {{ run.question }}
-{{ run.created }} · {{ '通用对话' if r.chat_answer else status_labels[r.status] }}
+{% set news_context = r.news_context if r.chat_answer else none -%}
+{{ run.created }} · {{ '新闻对话' if news_context else '通用对话' if r.chat_answer else status_labels[r.status] }}
 
 {% if r.chat_answer %}{% if r.generation %}生成模式　{{r.generation}}
 {% endif %}回答
 {{r.chat_answer}}
+{% if news_context %}
+新闻查询
+{% if news_context.start and news_context.end %}日期　{{ news_context.start[:10] }} 至 {{ news_context.end[:10] }}（北京时间）
+{% endif %}{% if news_context.topic %}主题　{{ news_context.topic }}
+{% endif %}{% if news_context.error %}查询说明　{{ news_context.error }}
+{% endif %}{% for article in news_context.sources|default([], true) %}
+[{{ loop.index }}] {{ article.title }}
+来源　{{ article.source }}{% if article.published %} · {{ article.published[:10] }}{% endif %}
+{% if article.url and article.url.startswith('https://') and article.url.split('/')[2] and '@' not in article.url.split('/')[2] %}{{ 'Google 新闻跳转' if article.link_kind == 'google_news' else '原文' }}　{{ article.url }}
+{% endif %}{% if article.summary %}报道要点　{{ article.summary }}
+{% endif %}{% endfor %}{% endif %}
 {% else %}
 资料范围　{% if run.selected and run.sources.get(run.selected) %}{{run.sources[run.selected].company}} · {{run.sources[run.selected].title}}{% else %}查询时的全部 {{run.library_count}} 份文档{% endif %}
 处理方式　{% if r.calculation %}同口径年度同比计算{% elif r.quarterly %}读取季度表格的金额与同比披露{% elif r.dividend %}按所属财年和股份类别读取年度分红实施公告{% elif r.management %}定位定期报告中的公司披露{% else %}{{mode_labels.get(run.mode,run.mode)}}{% endif %}

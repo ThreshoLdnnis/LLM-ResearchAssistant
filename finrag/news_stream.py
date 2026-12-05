@@ -191,6 +191,12 @@ class NewsStream:
             self._store_poll(token, raw, errors, fetch_failed=failed)
         return self.snapshot()
 
+    def published_between(self, start, end):
+        with self._connection() as db:
+            return [dict(row) for row in db.execute(
+                f"SELECT {ITEM_COLUMNS} FROM news_items WHERE published BETWEEN ? AND ? "
+                "ORDER BY published DESC, seq DESC", (iso(start), iso(end)))]
+
     def snapshot(self, after=None, limit=30):
         if after is not None and (type(after) is not int or not 0 <= after <= 2**63 - 1):
             raise ValueError("新闻游标须为非负整数。")
@@ -256,3 +262,6 @@ class NewsStream:
             self._stop.set()
             if self._thread:
                 self._thread.join(timeout)
+
+
+NEWS_STREAM = NewsStream()

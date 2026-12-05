@@ -13,6 +13,7 @@
         <option value="chat"{% if chat_mode %} selected{% endif %}>{{ 'DeepSeek 对话' if home_deepseek else '普通对话' }}</option>
       </select>
     </label>
+    <span class="meta">{{ 'DeepSeek 对话' if home_deepseek else '普通对话' }}可查询近期新闻</span>
     {% if not home_deepseek %}<a class="text-link" href="/settings/deepseek">配置 DeepSeek</a>{% endif %}
   </div>
   <div class="query-options" id="query-options">

@@ -8,7 +8,7 @@ from .chat import chat
 from .dividends import is_dividend_notice
 from .library import query_library, records
 from .news import news_digest
-from .news_stream import NewsStream
+from .news_stream import NEWS_STREAM
 from .provider import resolve_provider, save_deepseek_key
 from .notebook import list_runs, load_run, save_run
 from .search import MODEL, MODES
@@ -18,7 +18,6 @@ app=Flask(__name__)
 app.config["PLATFORM_NAME"] = "杀猪台"
 app.config["MAX_CONTENT_LENGTH"]=64*1024*1024
 app.json.ensure_ascii=False
-NEWS_STREAM = NewsStream()
 DEEPSEEK_FORM_TOKEN = token_urlsafe(32)
 
 

@@ -129,7 +129,7 @@ def normalized_link(entry, feed):
     return None
 
 
-def parse_feed(payload, feed):
+def feed_entries(payload):
     if len(payload) > MAX_BYTES:
         raise ValueError("订阅响应超过大小上限。")
     declarations = payload.replace(b"\x00", b"").upper()
@@ -142,7 +142,11 @@ def parse_feed(payload, feed):
     if root_tag == "rss" and not any(tag_name(child.tag) == "channel" for child in root):
         raise ValueError("RSS 缺少频道信息。")
     entry_type = "entry" if root_tag == "feed" else "item"
-    entries = [entry for entry in root.iter() if tag_name(entry.tag) == entry_type][:MAX_ENTRIES]
+    return [entry for entry in root.iter() if tag_name(entry.tag) == entry_type][:MAX_ENTRIES]
+
+
+def parse_feed(payload, feed):
+    entries = feed_entries(payload)
     items = []
     for entry in entries:
         title = plain_text(field(entry, ("title",))[0], MAX_TITLE)
@@ -163,7 +167,7 @@ def parse_feed(payload, feed):
     return items
 
 
-def fetch_one(feed):
+def fetch_payload(feed):
     start = monotonic()
     with requests.get(feed.url, stream=True, timeout=TIMEOUT, allow_redirects=False,
                       headers={"Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"}) as response:
@@ -176,7 +180,11 @@ def fetch_one(feed):
                 raise ValueError("订阅响应超过大小上限。")
             if monotonic() - start > MAX_SECONDS:
                 raise ValueError("订阅读取超时。")
-    return parse_feed(bytes(payload), feed)
+    return bytes(payload)
+
+
+def fetch_one(feed):
+    return parse_feed(fetch_payload(feed), feed)
 
 
 def fetch_news(feeds=None):

@@ -4,6 +4,8 @@ from time import perf_counter
 
 import requests
 
+from .chat_news import chat_news
+from .chat_news_query import parse_news_query
 from .provider import resolve_provider
 
 
@@ -14,6 +16,9 @@ CHAT_SYSTEM = (
 
 
 def chat(question):
+    news_query = parse_news_query(question)
+    if news_query is not None:
+        return chat_news(news_query)
     started = perf_counter()
     provider = resolve_provider()
     try:

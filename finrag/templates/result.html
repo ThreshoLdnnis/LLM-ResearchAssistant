@@ -1,4 +1,5 @@
-<div class="page-heading"><div><a class="back" href="/history">返回研究记录</a><h1 class="question-title">{{ run.question }}</h1><p>{{ run.created[:16]|replace('T',' ') }} · {{ '通用对话' if result.chat_answer else status_labels[result.status] }}</p></div><a class="secondary" href="/research/{{run.id}}/export">{{icon('download')}} 导出记录</a></div>
+{% set news_context = result.news_context if result.chat_answer else none %}
+<div class="page-heading"><div><a class="back" href="/history">返回研究记录</a><h1 class="question-title">{{ run.question }}</h1><p>{{ run.created[:16]|replace('T',' ') }} · {{ '新闻对话' if news_context else '通用对话' if result.chat_answer else status_labels[result.status] }}</p></div><a class="secondary" href="/research/{{run.id}}/export">{{icon('download')}} 导出记录</a></div>
 <section class="panel">
   {% if result.chat_answer %}
     <h2>回答</h2>
@@ -15,8 +16,33 @@
   {% else %}<h2>证据不足</h2><p>请调整检索范围，或补充包含该信息的报告。</p>{% endif %}
 </section>
 {% if result.chat_answer %}
+{% if news_context %}
+<section class="sources" aria-labelledby="chat-news-heading">
+  <h2 id="chat-news-heading">新闻查询</h2>
+  {% if news_context.start and news_context.end %}<p class="meta">{{ news_context.start[:10] }} 至 {{ news_context.end[:10] }} · 北京时间{% if news_context.topic %} · {{ news_context.topic }}{% endif %}</p>
+  {% elif news_context.topic %}<p class="meta">{{ news_context.topic }}</p>{% endif %}
+  {% if news_context.error %}<p class="notice" role="status">{{ news_context.error }}</p>{% endif %}
+  {% if news_context.sources %}
+  <ol>
+    {% for article in news_context.sources %}
+      <li>
+        <article class="card news-article" id="chat-news-source-{{ loop.index }}">
+          <h3>
+            {% if article.url and article.url.startswith('https://') and article.url.split('/')[2] and '@' not in article.url.split('/')[2] %}
+              <a href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ article.title }} {{ icon('arrow-up-right') }}</a>
+            {% else %}{{ article.title }}{% endif %}
+          </h3>
+          <p class="meta">{{ article.source }}{% if article.published %} · <time datetime="{{ article.published }}">{{ article.published[:10] }}</time>{% endif %}{% if article.link_kind == 'google_news' %} · 经 Google 新闻跳转{% endif %}</p>
+          {% if article.summary %}<p>{{ article.summary }}</p>{% endif %}
+        </article>
+      </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>
+{% endif %}
 <details class="audit"><summary>查看本次对话信息</summary><dl>
-  <dt>回答方式</dt><dd>通用对话{% if result.generation %} · {{ result.generation }}{% endif %}</dd>
+  <dt>回答方式</dt><dd>{{ '新闻对话' if news_context else '通用对话' }}{% if result.generation %} · {{ result.generation }}{% endif %}</dd>
   <dt>回答耗时</dt><dd>{{ result.latency_ms }} ms</dd>
 </dl></details>
 {% else %}
