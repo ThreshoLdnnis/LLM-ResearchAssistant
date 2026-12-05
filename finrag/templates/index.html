@@ -1,5 +1,5 @@
 {% macro icon(name) -%}<span class="icon" aria-hidden="true" style="--icon:url('{{ url_for('static',filename='icons/' ~ name ~ '.svg') }}')"></span>{%- endmacro %}
-{% set names={'ask':'研究问答','library':'文档库','import':'导入资料','history':'研究记录','metrics':'财务指标','result':'研究结果'} %}
+{% set names={'ask':'研究问答','news':'热点新闻','library':'文档库','import':'导入资料','history':'研究记录','metrics':'财务指标','result':'研究结果'} %}
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ names[screen] }} · {{ config.PLATFORM_NAME }}</title>
 <link rel="stylesheet" href="{{ url_for('static',filename='workspace.css') }}">
@@ -8,7 +8,7 @@
 <aside class="rail" id="rail">
   <a href="/" class="brand"><b class="monogram" aria-hidden="true">{{ icon('notebook-pen') }}</b><span><strong>{{ config.PLATFORM_NAME }}</strong><small>财报研究工作台</small></span></a>
   <nav aria-label="工作台导航">
-  {% for key, href, glyph in [('ask','/','messages-square'),('library','/library','library'),('history','/history','history'),('import','/import','file-up')] %}
+  {% for key, href, glyph in [('ask','/','messages-square'),('news','/news','scan-text'),('library','/library','library'),('history','/history','history'),('import','/import','file-up')] %}
     {% set active=screen==key or (key=='library' and screen=='metrics') or (key=='history' and screen=='result') %}
     <a class="nav-item {{ 'active' if active }}" href="{{ href }}" {% if active %}aria-current="page"{% endif %}>{{ icon(glyph) }}{{ names[key] }}{% if key=='library' %}<small class="count">{{ docs|length }}</small>{% endif %}</a>
   {% endfor %}</nav>
@@ -51,6 +51,7 @@
         {% for d in docs[:3] %}<a class="doc-row" href="/pdf/{{d.id}}" target="_blank" rel="noopener"><span class="glyph">{{icon('file-text')}}</span><span class="doc-copy"><strong>{{d.company or '公司待核'}} · {{d.title}}</strong><small>{{d.type or '类型待核'}} · {{d.pages}} 页</small></span><time>{{d.published or '日期待核'}}</time>{{icon('arrow-up-right')}}</a>
         {% else %}<p>尚未导入研究文档。<a href="/import">导入 PDF</a></p>{% endfor %}
       </section>
+    {% elif screen=='news' %}{% include "news.html" %}
     {% elif screen=='library' %}
       <div class="page-heading"><div><h1>文档库</h1><p>{{docs|length}} 份文档 · {{companies}} 家公司</p></div><a class="primary" href="/import">{{icon('file-up')}} 导入 PDF</a></div>
       <label class="filter">{{icon('search')}}<input id="search" type="search" placeholder="按公司、标题、年份或类型搜索" aria-label="搜索文档"></label>

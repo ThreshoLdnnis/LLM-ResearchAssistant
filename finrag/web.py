@@ -5,6 +5,7 @@ import requests
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, url_for
 from .dividends import is_dividend_notice
 from .library import query_library, records
+from .news import news_digest
 from .notebook import list_runs, load_run, save_run
 from .search import MODEL, MODES
 from .store import connection, documents, ingest
@@ -45,6 +46,20 @@ def home():
 @app.get("/library")
 def library_view():
     return view("library")
+
+
+@app.route("/news", methods=["GET", "POST"])
+def news_view():
+    if request.method == "GET":
+        return view("news", news=None, topic="", hours=72, generate=False)
+    topic = request.form.get("topic", "").strip()
+    generate = request.form.get("generate") == "on"
+    try:
+        hours = int(request.form.get("hours", "72"))
+        news = news_digest(topic, hours, generate=generate)
+    except ValueError as exc:
+        return view("news", news=None, topic=topic[:120], hours=72, generate=generate, error=str(exc)), 400
+    return view("news", news=news, topic=topic, hours=hours, generate=generate)
 
 
 @app.get("/import")

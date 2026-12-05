@@ -1,0 +1,71 @@
+<div class="page-heading"><div><h1>热点新闻</h1><p>按主题和时间查看公开报道。</p></div></div>
+
+<form class="card news-form" method="post" action="/news">
+  <div class="news-fields">
+    <label for="news-topic">主题 <small>选填</small>
+      <input id="news-topic" name="topic" maxlength="120" type="search" value="{{ topic or '' }}" placeholder="公司、行业或关键词">
+    </label>
+    <label for="news-hours">时间范围
+      <select name="hours" id="news-hours">
+        {% for value, label in [(24, '近 24 小时'), (72, '近 3 天'), (168, '近 7 天')] %}
+          <option value="{{ value }}"{% if (hours|default(72, true))|int == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="news-form-actions">
+    <label class="check"><input name="generate" type="checkbox"{% if generate %} checked{% endif %}>用已配置的模型生成摘要</label>
+    <button type="submit" class="primary">{{ icon('search') }} 查询新闻</button>
+  </div>
+</form>
+
+{% if news is defined and news is not none %}
+  {% set articles = news['items'] %}
+  {% if news.summary %}
+    <section class="panel news-summary" aria-labelledby="news-summary-heading">
+      <h2 id="news-summary-heading">{{ '模型摘要' if news.summary_mode == 'model' else '报道摘编' }}</h2>
+      <p class="meta">依据公开订阅的标题与导语</p>
+      <ul>
+        {% for point in news.summary %}
+          {% set cited = point.evidence_ids|default([], true) %}
+          <li>{{ point.text }}
+            {% for item in articles %}
+              {% if item.id in cited %}<a href="#news-article-{{ loop.index }}" aria-label="查看第 {{ loop.index }} 条来源">[{{ loop.index }}]</a>{% endif %}
+            {% endfor %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if news.model_message %}<p class="notice" role="status">{{ news.model_message }}</p>{% endif %}
+  {% if news.sources_failed %}
+    <details class="audit news-failures" {% if not articles %}open{% endif %}>
+      <summary>{{ news.sources_failed|length }} 个资讯源暂未取回</summary>
+      <ul>
+        {% for failure in news.sources_failed %}<li><strong>{{ failure.source }}</strong> · {{ failure.error }}</li>{% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+
+  <section class="news-results" aria-labelledby="news-results-heading">
+    <div class="news-results-heading">
+      <h2 id="news-results-heading">报道来源 <small>{{ articles|length }} 条</small></h2>
+      {% if news.fetched_at %}<p class="meta">查询于 <time datetime="{{ news.fetched_at }}">{{ news.fetched_at|replace('T', ' ')|replace('+00:00', '')|replace('Z', '') }} UTC</time></p>{% endif %}
+    </div>
+    {% if news.sources %}<p class="meta news-sources">报道来自 · {{ news.sources|join('、') }}</p>{% endif %}
+    {% for item in articles %}
+      <article class="card news-article" id="news-article-{{ loop.index }}">
+        <p class="meta"><span class="news-citation-number">{{ loop.index }}</span> {{ item.source }}{% if item.published %} · <time datetime="{{ item.published }}">{{ item.published|replace('T', ' ')|replace('+00:00', '')|replace('Z', '') }} UTC</time>{% endif %}</p>
+        <h3>
+          {% if item.url and item.url.startswith('https://') %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }} {{ icon('arrow-up-right') }}</a>
+          {% else %}{{ item.title }}{% endif %}
+        </h3>
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+      </article>
+    {% else %}
+      <p class="empty">{{ '本次查询未能取得资讯源。' if news.status == 'unavailable' else '所选时间范围内没有匹配的报道。' }}</p>
+    {% endfor %}
+  </section>
+{% endif %}

@@ -14,6 +14,7 @@ from ..extract import LABELS
 from ..library import records
 from ..management import management_answer, parse_management
 from ..management_evidence import extract_management
+from ..news import news_digest
 from ..search import MODES, Search, chunks
 from ..series import panel
 from ..store import DB, MANIFEST, ROOT, connection, documents, ingest, pages
@@ -57,6 +58,9 @@ TOOL_SPECS = [
     spec("fetch_announcement", "仅从项目固定清单下载并校验公开 PDF。按公司、财年和资料类别选择唯一来源。",
          ["company", "year", "report_type"], company=COMPANY, year=YEAR,
          report_type={"type": "string", "enum": list(FETCH_TYPES)}),
+    spec("fetch_web_news", "按主题和时间从公开新闻订阅抓取标题与导语，返回带来源的摘要。",
+         [], topic={"type": "string", "maxLength": 120}, hours={"type": "integer", "enum": [24, 72, 168]},
+         limit={"type": "integer", "minimum": 1, "maximum": 12}),
 ]
 
 
@@ -162,6 +166,7 @@ class ResearchTools:
             "search_attribution": self.search_attribution,
             "query_dividend": self.query_dividend,
             "fetch_announcement": self.fetch_announcement,
+            "fetch_web_news": news_digest,
         }
         if not isinstance(name, str) or name not in methods or not isinstance(args, dict):
             return dict(status="error", error="未知工具或工具参数须为 JSON 对象。")
