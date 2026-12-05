@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from finrag.news import news_digest
+from finrag.news import model_summary, news_digest
 
 
 NOW = datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
@@ -58,6 +58,20 @@ class NewsTests(unittest.TestCase):
         self.assertEqual(news_digest(now=NOW)["status"], "unavailable")
         with self.assertRaises(ValueError):
             news_digest(hours=1, now=NOW)
+
+    @patch("finrag.news.requests.post")
+    def test_topic_summary_keeps_supported_points_when_another_point_fails(self, post):
+        rows = [article("a", "具身智能开发者大会发布计划", "大会发布了开源社区建设计划。")]
+        post.return_value.json.return_value = {"choices": [{"message": {"content": json.dumps({
+            "summary": [
+                {"text": "2026年12月1日大会发布了开源社区建设计划。", "evidence_ids": ["a"]},
+                {"text": "大会发布了开源社区建设计划。", "evidence_ids": ["a"]},
+            ]
+        })}}]}
+
+        points = model_summary(rows, "具身智能", date_range=["2026-11-30", "2026-12-05"])
+
+        self.assertEqual(points, [{"text": "大会发布了开源社区建设计划。", "evidence_ids": ["a"]}])
 
     @patch("finrag.news.fetch_news")
     def test_digest_keeps_distinct_topics_when_one_category_has_more_items(self, fetch):

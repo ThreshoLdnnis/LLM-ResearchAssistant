@@ -46,18 +46,18 @@ def chat_news(query):
         points = []
         if any(row.get("description") for row in items):
             try:
-                points = model_summary(items, query.topic)
+                points = model_summary(items, query.topic, date_range=[context["start"], context["end"]])
                 generation = "引用摘要"
             except (requests.RequestException, KeyError, IndexError, TypeError, AttributeError, ValueError):
                 pass
         if not points:
-            points = [dict(text=row["title"], evidence_ids=[row["id"]]) for row in items[:4]]
-            generation = "来源标题"
+            points = [dict(text=source_excerpt(row), evidence_ids=[row["id"]]) for row in items[:4]]
+            generation = "来源摘录"
         lines = []
         for point in points:
             citations = " ".join(f"[{indexes[source_id]}]" for source_id in point["evidence_ids"])
             lines.append(f"• {point['text']} {citations}")
-        prefix = "根据检索到的公开报道摘要：" if generation == "引用摘要" else "已找到以下报道，暂时只能列出来源标题："
+        prefix = "根据检索到的公开报道摘要：" if generation == "引用摘要" else "以下为检索到的报道标题与可用的导语摘录："
         answer = prefix + "\n\n" + "\n\n".join(lines)
 
     return dict(status="chat_answered", chat_answer=answer, news_context=context, claims=[], hits=[],
@@ -67,3 +67,11 @@ def chat_news(query):
 
 def local_timestamp(moment):
     return moment.astimezone(SHANGHAI).isoformat(timespec="seconds")
+
+
+def source_excerpt(row):
+    title = row["title"]
+    description = (row.get("description") or "").lstrip("# ").removeprefix(title).strip()
+    if not description:
+        return title
+    return f"{title}｜{description}"
