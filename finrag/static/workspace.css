@@ -137,6 +137,23 @@ h1,h2,h3,p{margin:0}h1{font:650 clamp(32px,3.45vw,53px)/1.25 var(--serif);letter
 html:has(#live-news) { overflow-anchor: none; }
 .live-news-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .live-news-summary-kind { color: var(--muted); font-weight: 650; margin-inline-end: 6px; }
+
+.composer-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  margin-top: 11px;
+  font-size: 13px;
+}
+.composer-modes label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.composer-modes select {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
 .live-news-toolbar {
   display: flex;
   flex-wrap: wrap;

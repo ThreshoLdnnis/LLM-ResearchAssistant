@@ -5,9 +5,17 @@
     <button class="option-toggle" type="button" aria-label="检索设置" aria-expanded="false" aria-controls="query-options">{{icon('sliders-horizontal')}}<span>检索设置</span></button>
     <button class="send" id="send" aria-label="提交研究问题">{{icon('arrow-up')}}</button>
   </div>
+  <div class="composer-modes">
+    <label for="answer-mode">回答方式
+      <select name="answer_mode" id="answer-mode">
+        <option value="source"{% if not generate %} selected{% endif %}>原文问答</option>
+        <option value="model"{% if generate %} selected{% endif %}>{{ 'DeepSeek 回答' if home_deepseek else '模型草稿' }}</option>
+      </select>
+    </label>
+    {% if not home_deepseek %}<a class="text-link" href="/settings/deepseek">配置 DeepSeek</a>{% endif %}
+  </div>
   <div class="query-options" id="query-options">
     <label>检索方式 <select name="mode" id="mode">{% for m in modes %}<option value="{{m}}" {% if (selected_mode or ('hybrid' if dense else 'bm25'))==m %}selected{% endif %} {% if not dense and m!='bm25' %}disabled{% endif %}>{{mode_labels[m]}}</option>{% endfor %}</select></label>
-    <label class="check"><input name="generate" type="checkbox" {% if generate %}checked{% endif %}>用已配置的模型生成草稿</label>
   </div>
   <p id="ask-progress" class="busy" role="status" hidden>正在查询资料…</p>
 </form>

@@ -31,6 +31,12 @@ app.jinja_env.globals.update(mode_labels=MODE_LABELS, status_labels=STATUS_LABEL
 
 
 def view(screen="ask", **state):
+    if screen == "ask":
+        try:
+            provider = resolve_provider()
+            state["home_deepseek"] = provider.kind == "deepseek" and bool(provider.api_key)
+        except ValueError:
+            state["home_deepseek"] = False
     docs = sorted(documents(), key=lambda d: (d.get("published") or "", d["title"]), reverse=True)
     samples = {}
     for d in docs:
@@ -187,7 +193,8 @@ def question():
     q=request.form.get("question","").strip()
     doc=request.form.get("doc") or None
     mode=request.form.get("mode","bm25")
-    generate=request.form.get("generate")=="on"
+    answer_mode = request.form.get("answer_mode")
+    generate = (request.form.get("generate") == "on" if answer_mode is None else answer_mode == "model")
     try:
         if not q or len(q)>2000:
             raise ValueError("问题限 1 至 2000 字")
