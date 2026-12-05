@@ -1,6 +1,9 @@
-<div class="page-heading"><div><a class="back" href="/history">返回研究记录</a><h1 class="question-title">{{ run.question }}</h1><p>{{ run.created[:16]|replace('T',' ') }} · {{ status_labels[result.status] }}</p></div><a class="secondary" href="/research/{{run.id}}/export">{{icon('download')}} 导出记录</a></div>
+<div class="page-heading"><div><a class="back" href="/history">返回研究记录</a><h1 class="question-title">{{ run.question }}</h1><p>{{ run.created[:16]|replace('T',' ') }} · {{ '通用对话' if result.chat_answer else status_labels[result.status] }}</p></div><a class="secondary" href="/research/{{run.id}}/export">{{icon('download')}} 导出记录</a></div>
 <section class="panel">
-  {% if result.calculation %}<h2>{{status_labels[result.status]}}</h2>{% include "calculation.html" %}
+  {% if result.chat_answer %}
+    <h2>回答</h2>
+    <div class="chat-answer">{{ result.chat_answer }}</div>
+  {% elif result.calculation %}<h2>{{status_labels[result.status]}}</h2>{% include "calculation.html" %}
   {% elif result.quarterly %}<h2>{{status_labels[result.status]}}</h2>{% include "quarter_result.html" %}
   {% elif result.dividend %}<h2>{{status_labels[result.status]}}</h2>{% include "dividend_result.html" %}
   {% elif result.management %}<h2>{{status_labels[result.status]}}</h2>{% include "management_result.html" %}
@@ -11,6 +14,12 @@
   {% elif result.hits %}<h2>{{'模型未生成可用草稿' if result.status in ['insufficient','invalid_model_output'] else '原文检索结果'}}</h2><p>检索到 {{result.hits|length}} 段相关原文，请按页核对。</p>
   {% else %}<h2>证据不足</h2><p>请调整检索范围，或补充包含该信息的报告。</p>{% endif %}
 </section>
+{% if result.chat_answer %}
+<details class="audit"><summary>查看本次对话信息</summary><dl>
+  <dt>回答方式</dt><dd>通用对话{% if result.generation %} · {{ result.generation }}{% endif %}</dd>
+  <dt>回答耗时</dt><dd>{{ result.latency_ms }} ms</dd>
+</dl></details>
+{% else %}
 {% if result.hits %}<section class="sources"><h2>命中原文</h2>{% for h in result.hits %}<details class="excerpt" {% if loop.first %}open{% endif %}>
   <summary>{{run.sources[h.doc].company or ''}} · {{h.title}} <small>第 {{h.page}} 页</small></summary>
   <pre>{{h.text}}</pre><a href="/pdf/{{h.doc}}#page={{h.page}}" target="_blank">打开原页 {{icon('arrow-up-right')}}</a></details>{% endfor %}</section>{% endif %}
@@ -20,4 +29,5 @@
   <dt>核对情况</dt><dd>{% if result.calculation and not result.calculation.reason %}两期金额来自同一份报告，年度、主体、币种和单位已对齐。{% elif result.calculation %}{{result.calculation.reason}}{% elif result.quarterly %}{{ result.quarterly.reason or '金额与同比来自相同期间的原表列。' }}{% elif result.dividend %}{{ result.dividend.reason or '字段取自同一份实施公告，换算金额附有原单位和出处。' }}{% elif result.management %}{{ result.management.reason or '引文来自所列报告，各段均可定位到原页。' }}{% elif result.claims %}数字核查仅检查引文中是否出现相应数值。含义及口径仍需回到原页确认。{% else %}命中表示文字相关，能否支持结论需要阅读原页。{% endif %}</dd>
   <dt>查询耗时</dt><dd>{{result.latency_ms}} ms{% if result.rejected_claims %} · {{result.rejected_claims}} 条草稿未通过引文格式检查{% endif %}</dd>
 </dl></details>
+{% endif %}
 <a class="text-link" href="/">继续研究 {{icon('chevron-right')}}</a>

@@ -154,6 +154,7 @@ html:has(#live-news) { overflow-anchor: none; }
   background: #fff;
   color: var(--ink);
 }
+.chat-answer { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .live-news-toolbar {
   display: flex;
   flex-wrap: wrap;

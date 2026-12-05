@@ -1,7 +1,11 @@
 {{ config.PLATFORM_NAME }} · 研究记录
 {{ run.question }}
-{{ run.created }} · {{ status_labels[r.status] }}
+{{ run.created }} · {{ '通用对话' if r.chat_answer else status_labels[r.status] }}
 
+{% if r.chat_answer %}{% if r.generation %}生成模式　{{r.generation}}
+{% endif %}回答
+{{r.chat_answer}}
+{% else %}
 资料范围　{% if run.selected and run.sources.get(run.selected) %}{{run.sources[run.selected].company}} · {{run.sources[run.selected].title}}{% else %}查询时的全部 {{run.library_count}} 份文档{% endif %}
 处理方式　{% if r.calculation %}同口径年度同比计算{% elif r.quarterly %}读取季度表格的金额与同比披露{% elif r.dividend %}按所属财年和股份类别读取年度分红实施公告{% elif r.management %}定位定期报告中的公司披露{% else %}{{mode_labels.get(run.mode,run.mode)}}{% endif %}
 生成模式　{{r.generation}}
@@ -79,3 +83,4 @@ PDF 第 {{citation.page}} 页　{{pdf_url}}#page={{citation.page}}
 SHA-256　{{d.sha256}}
 {% if d.url %}公开来源　{{d.url}}{% endif %}
 {% endfor %}
+{% endif %}

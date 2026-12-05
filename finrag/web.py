@@ -4,6 +4,7 @@ from secrets import compare_digest, token_urlsafe
 import pymupdf
 import requests
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, url_for
+from .chat import chat
 from .dividends import is_dividend_notice
 from .library import query_library, records
 from .news import news_digest
@@ -26,6 +27,7 @@ STATUS_LABELS = {"calculated":"年度同比", "disclosed":"原表文字披露", 
                  "quarter_disclosed":"季度原表数据", "quarter_unavailable":"季度原表未披露",
                  "dividend_disclosed":"分红实施公告",
                  "management_evidence":"公司披露原文",
+                 "chat_answered":"通用对话",
                  "insufficient":"证据不足", "invalid_model_output":"模型输出格式异常"}
 app.jinja_env.globals.update(mode_labels=MODE_LABELS, status_labels=STATUS_LABELS)
 
@@ -194,15 +196,21 @@ def question():
     doc=request.form.get("doc") or None
     mode=request.form.get("mode","bm25")
     answer_mode = request.form.get("answer_mode")
+    chat_mode = answer_mode == "chat"
     generate = (request.form.get("generate") == "on" if answer_mode is None else answer_mode == "model")
     try:
         if not q or len(q)>2000:
             raise ValueError("问题限 1 至 2000 字")
-        result=query_library(q,mode,generate,[doc] if doc else None)
-        run = save_run(q, result, doc, mode, generate, documents())
+        if chat_mode:
+            result = chat(q)
+            run = save_run(q, result, None, "chat", True, [])
+        else:
+            result = query_library(q, mode, generate, [doc] if doc else None)
+            run = save_run(q, result, doc, mode, generate, documents())
         return redirect(url_for("research", key=run["id"]), code=303)
     except (ValueError,requests.RequestException) as e:
-        return view(error=str(e),q=q,selected=doc,selected_mode=mode,generate=generate),400
+        return view(error=str(e), q=q, selected=doc, selected_mode=mode,
+                    generate=generate, chat_mode=chat_mode), 400
 
 
 @app.get("/pdf/<doc>")

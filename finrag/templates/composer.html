@@ -8,8 +8,9 @@
   <div class="composer-modes">
     <label for="answer-mode">回答方式
       <select name="answer_mode" id="answer-mode">
-        <option value="source"{% if not generate %} selected{% endif %}>原文问答</option>
-        <option value="model"{% if generate %} selected{% endif %}>{{ 'DeepSeek 回答' if home_deepseek else '模型草稿' }}</option>
+        <option value="source"{% if not (generate or chat_mode) %} selected{% endif %}>原文问答</option>
+        <option value="model"{% if generate and not chat_mode %} selected{% endif %}>{{ 'DeepSeek 投研' if home_deepseek else '模型投研' }}</option>
+        <option value="chat"{% if chat_mode %} selected{% endif %}>{{ 'DeepSeek 对话' if home_deepseek else '普通对话' }}</option>
       </select>
     </label>
     {% if not home_deepseek %}<a class="text-link" href="/settings/deepseek">配置 DeepSeek</a>{% endif %}

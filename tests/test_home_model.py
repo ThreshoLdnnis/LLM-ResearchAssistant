@@ -23,7 +23,8 @@ class HomeModelTests(unittest.TestCase):
             web.app.test_client() as client,
         ):
             home = client.get("/").get_data(as_text=True)
-            self.assertIn("DeepSeek 回答", home)
+            self.assertIn("DeepSeek 投研", home)
+            self.assertIn("DeepSeek 对话", home)
             self.assertNotIn("sk-home-test-only", home)
             form = {"question": "公司销售渠道有哪些？", "mode": "bm25"}
             self.assertEqual(client.post("/ask", data=dict(form, answer_mode="source")).status_code, 303)
